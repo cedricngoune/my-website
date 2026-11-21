@@ -1,7 +1,7 @@
 import { ThemeToggle } from "@/src/components/animations/theme-toggle";
 import { site } from "@/src/content/site";
 
-/** Barre haute : bouton CV et bascule de thème, comme dans la maquette. */
+/** Barre haute : bascule de thème, comme dans la maquette. */
 export function Header() {
   return (
     <header
@@ -18,16 +18,6 @@ export function Header() {
         </a>
 
         <div className="flex items-center gap-2.5">
-          {site.cv ? (
-            <a
-              href={site.cv}
-              target="_blank"
-              rel="noreferrer noopener"
-              className="rounded-sm border border-accent px-3.5 py-1.5 xl:hidden font-mono text-xs tracking-widest text-accent transition-colors duration-200 hover:bg-accent hover:text-background"
-            >
-              CV
-            </a>
-          ) : null}
           <ThemeToggle />
         </div>
       </div>

@@ -25,13 +25,16 @@ const tools: { name: string; icon: SimpleIcon }[] = [
 
 export function Skills() {
   return (
-    <section id="competences" className="mx-auto max-w-[1240px] px-6 pb-10 pt-28 sm:px-8">
-      <SectionLabel>Mon terrain de jeu</SectionLabel>
+    <section
+      id="competences"
+      className="mx-auto max-w-310 px-6 pb-10 pt-28 sm:px-8"
+    >
+      <SectionLabel>Ma boite à outils</SectionLabel>
       <SectionTitle main="Les outils que j'utilise" soft="au quotidien" />
 
       {/* Une seule ligne : sur petit écran, elle défile horizontalement */}
       <div className="mt-11 overflow-x-auto pb-2">
-        <ul className="flex min-w-[900px] gap-3">
+        <ul className="flex min-w-225 gap-3">
           {tools.map(({ name, icon }) => (
             <li
               key={name}

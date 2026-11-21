@@ -61,10 +61,13 @@ export function Splash() {
       role="status"
       aria-label="Chargement du site"
       data-phase={phase}
-      className="splash fixed inset-0 z-[90] flex flex-col items-center justify-center gap-7 bg-[#111111] text-[#f6f3ef]"
+      className="splash fixed inset-0 z-90 flex flex-col items-center justify-center gap-7 bg-[#111111] text-[#f6f3ef]"
     >
-      <LogoMark className="h-[54px] w-24" />
-      <p aria-hidden="true" className="flex gap-2.5 text-[22px] font-bold tracking-[0.3em]">
+      <LogoMark className="h-13.5 w-24" />
+      <p
+        aria-hidden="true"
+        className="flex gap-2.5 text-[22px] font-bold tracking-[0.3em]"
+      >
         {LETTERS.map((letter, index) => (
           <span
             key={index}
@@ -75,7 +78,10 @@ export function Splash() {
           </span>
         ))}
       </p>
-      <div aria-hidden="true" className="h-0.5 w-56 overflow-hidden bg-[#3a3a3a]">
+      <div
+        aria-hidden="true"
+        className="h-0.5 w-56 overflow-hidden bg-[#3a3a3a]"
+      >
         <div className="splash-bar h-full w-full bg-[#f6f3ef]" />
       </div>
     </div>

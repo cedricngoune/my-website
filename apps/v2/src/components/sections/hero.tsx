@@ -10,7 +10,10 @@ export function Hero() {
     >
       <div className="min-w-0 flex-[3_1_520px]">
         <p className="flex items-center gap-3 text-[26px] font-medium">
-          <span aria-hidden="true" className="h-3 w-3 rounded-full bg-foreground" />
+          <span
+            aria-hidden="true"
+            className="h-3 w-3 rounded-full bg-foreground"
+          />
           Bonjour !
         </p>
         <h1 className="mt-4 text-[clamp(48px,6.6vw,92px)] font-bold leading-[1.02] tracking-[-0.03em]">
@@ -24,20 +27,15 @@ export function Hero() {
           >
             Me contacter <span aria-hidden="true">↗</span>
           </a>
-          <a
-            href={site.cv}
-            target="_blank"
-            rel="noopener"
-            className="rounded-full bg-surface px-8 py-5 text-xl font-semibold transition-opacity hover:opacity-85"
-          >
-            Mon CV
-          </a>
         </div>
       </div>
 
       <div className="flex min-w-0 flex-[2_1_340px] justify-center">
-        <div className="relative aspect-[4/5] w-[400px] max-w-[82%] sm:max-w-full">
-          <span aria-hidden="true" className="absolute -inset-3 rounded-full border-[1.5px] border-frame" />
+        <div className="relative aspect-4/5 w-100 max-w-[82%] sm:max-w-full">
+          <span
+            aria-hidden="true"
+            className="absolute -inset-3 rounded-full border-[1.5px] border-frame"
+          />
           <Image
             src={site.photo}
             alt={`Portrait de ${site.fullname}`}
@@ -49,14 +47,24 @@ export function Hero() {
           {/* Badge circulaire qui tourne */}
           <div
             aria-hidden="true"
-            className="badge-spin absolute -left-10 top-2 h-[150px] w-[150px] rounded-full bg-[radial-gradient(circle_at_70%_70%,#111111,#8a8580_55%,#e8e4de)] max-sm:h-[110px] max-sm:w-[110px]"
+            className="badge-spin absolute -left-10 top-2 h-37.5 w-37.5 rounded-full bg-[radial-gradient(circle_at_70%_70%,#111111,#8a8580_55%,#e8e4de)] max-sm:h-[110px] max-sm:w-[110px]"
           >
             <svg viewBox="0 0 150 150" className="h-full w-full">
               <defs>
-                <path id="badge-circle" d="M75,75 m-56,0 a56,56 0 1,1 112,0 a56,56 0 1,1 -112,0" />
+                <path
+                  id="badge-circle"
+                  d="M75,75 m-56,0 a56,56 0 1,1 112,0 a56,56 0 1,1 -112,0"
+                />
               </defs>
-              <text fontSize="13" fontWeight="600" letterSpacing="3.2" fill="#ffffff">
-                <textPath href="#badge-circle">FULLSTACK ✦ API ✦ INTERFACES ✦ PORTFOLIO ✦</textPath>
+              <text
+                fontSize="13"
+                fontWeight="600"
+                letterSpacing="3.2"
+                fill="#ffffff"
+              >
+                <textPath href="#badge-circle">
+                  CRÉER ✦ DEPLOYER ✦ VALIDER ✦ MAINTENIR ✦
+                </textPath>
               </text>
             </svg>
           </div>

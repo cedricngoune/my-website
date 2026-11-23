@@ -53,8 +53,10 @@ export const site = {
     {
       id: randomUUID(),
       name: "CDI",
-      client: "ELPEV Group — Nanotera",
+      client: "Nanotera",
       initials: "EG",
+      /** Logo : apps/v2/public/logos/elpev-group.svg (ou .png / .webp) */
+      logo: "elpev-group",
       period: "Depuis sept. 2024",
       role: "Développeur full-stack, CDI",
       summary:
@@ -79,6 +81,8 @@ export const site = {
       name: "Consultant",
       client: "Reforest’Action",
       initials: "RA",
+      /** Logo : apps/v2/public/logos/reforest-action.svg (ou .png / .webp) */
+      logo: "reforest-action",
       period: "Mai – sept. 2024",
       role: "Développeur full-stack",
       summary:
@@ -103,6 +107,7 @@ export const site = {
       name: "Consultant",
       client: "Hermès",
       initials: "HM",
+      logo: "hermes",
       period: "Mai 2023 – fév. 2024",
       role: "Développeur full-stack",
       summary:
@@ -127,6 +132,8 @@ export const site = {
       name: "Consultant",
       client: "PMU",
       initials: "PM",
+      /** Logo : apps/v2/public/logos/pmu.svg (ou .png / .webp) */
+      logo: "pmu",
       period: "Avril 2022 – avril 2023",
       role: "Développeur front-end React",
       summary:
@@ -147,6 +154,64 @@ export const site = {
       ],
     },
   ],
+
+  /* --- Portfolio v2 (design éditorial noir et blanc) --- */
+  heroTitle: ["Développeur", "web digital"],
+  typedPrefix: "Je crée",
+  typedPhrases: [
+    "des sites web qui vous ressemblent.",
+    "des interfaces modernes.",
+    "des sites pour les artisans.",
+    "des sites pour les professionnels.",
+  ],
+  approach: ["Écouter", "Proposer", "Construire", "Durer"],
+
+  career: {
+    quote: "« Merci aux équipes avec qui j’ai construit, livré et appris. »",
+    intro:
+      "Des missions menées de bout en bout, pour des marques exigeantes et des produits utilisés chaque jour par des milliers de personnes.",
+  },
+
+  whoAmI: {
+    lead: "Je suis Cédric Ngouné, développeur full-stack. Je crée des expériences web pour les agences, les startups et les artisans.",
+    paragraphs: [
+      "Ce que j’aime, c’est créer des sites qui révèlent tout le potentiel de votre activité, tout en restant fidèles à ce dont vous avez vraiment besoin.",
+      "Je commence par vous écouter, je vous propose des idées claires, puis je construis quelque chose de beau, simple à utiliser et fait pour durer.",
+    ],
+  },
+
+  companies: [
+    "ELPEV Group",
+    "Hermès",
+    "PMU",
+    "Reforest’Action",
+    "Nanotera",
+    "GoMind",
+  ],
+
+  clientWorks: [
+    {
+      name: "Maquis 18",
+      category: "Restaurant",
+      status: "Projet démo",
+      description:
+        "Le site d’un restaurant guinéen à Paris : la carte, la formule du midi et la réservation de table en quelques secondes.",
+      url: "https://maquis18-mauve.vercel.app/",
+    },
+    {
+      name: "Pharmacie du Centre",
+      category: "Pharmacie",
+      status: "Client",
+      description:
+        "Le site vitrine d’une pharmacie de quartier : informations pratiques, services et contact.",
+      url: "https://pharmacieducentre.netlify.app/",
+    },
+  ],
+
+  contact: {
+    text: "Vous avez une idée, une activité à faire connaître ou un site qui mérite une nouvelle vie ? Racontez-moi votre projet : on en discute simplement, et je vous réponds sous 24 heures.",
+    cta: "Parlons de votre projet",
+  },
 
   stacks: [
     { name: "Node.js", initials: "JS", category: "Back-end" },
@@ -186,7 +251,7 @@ export const site = {
   languages: ["Français, langue maternelle", "Anglais, parlé et écrit"],
 
   links: {
-    github: "https://github.com/votre-compte",
+    github: "https://github.com/cedricngoune",
     linkedin: "https://www.linkedin.com/in/c%C3%A9dric-ngoun%C3%A9-4105bb172/",
   },
 };

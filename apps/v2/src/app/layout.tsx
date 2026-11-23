@@ -1,13 +1,22 @@
 import type { Metadata } from "next";
-import { Urbanist } from "next/font/google";
+import { Archivo, Figtree } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { site } from "@portfolio/content";
 import "./globals.css";
 
-const urbanist = Urbanist({
+/** Titres : Archivo en version large (axe wdth) */
+const display = Archivo({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
-  variable: "--font-urbanist",
+  axes: ["wdth"],
+  variable: "--font-display-archivo",
+  display: "swap",
+});
+
+/** Texte courant : Figtree, proche d'Avenir */
+const text = Figtree({
+  subsets: ["latin"],
+  style: ["normal", "italic"],
+  variable: "--font-text-figtree",
   display: "swap",
 });
 
@@ -28,31 +37,14 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
 };
 
-/**
- * Posé avant le premier rendu : pas de clignotement au chargement.
- * Le clair est le défaut de la v2 ; le sombre n'apparaît que si le visiteur l'a choisi.
- */
-const bootScript = `
-(function () {
-  try {
-    document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";
-  } catch (e) {
-    document.documentElement.dataset.theme = "light";
-  }
-})();
-`;
-
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="fr" className={urbanist.variable} suppressHydrationWarning>
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: bootScript }} />
-      </head>
-      <body className="bg-background font-sans text-foreground antialiased">
+    <html lang="fr" data-theme="light" className={`${display.variable} ${text.variable}`}>
+      <body className="bg-paper font-sans text-ink antialiased">
         {children}
         <Analytics />
       </body>

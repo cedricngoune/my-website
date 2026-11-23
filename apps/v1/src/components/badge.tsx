@@ -45,7 +45,6 @@ export function Badge({
           onPointerLeave={(event) => {
             if (event.pointerType === "mouse") setFlipped(false);
           }}
-          // Toucher : un appui retourne le badge (le survol n'existe pas)
           onPointerUp={(event) => {
             if (event.pointerType !== "mouse") setFlipped((value) => !value);
           }}

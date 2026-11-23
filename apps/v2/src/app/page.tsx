@@ -1,35 +1,58 @@
-import { CustomCursor } from "@/src/components/custom-cursor";
-import { Footer } from "@/src/components/footer";
-import { Header } from "@/src/components/header";
-import { Contact } from "@/src/components/sections/contact";
-import { Hero } from "@/src/components/sections/hero";
-import { Marquee } from "@/src/components/sections/marquee";
-import { Missions } from "@/src/components/sections/missions";
-import { Skills } from "@/src/components/sections/skills";
-import { Splash } from "@/src/components/splash";
+import { site } from "@portfolio/content";
+import {
+  About,
+  Career,
+  Contact,
+  Hero,
+  Projects,
+} from "@/src/components/editorial/sections";
+import { SideNav } from "@/src/components/editorial/side-nav";
+import { VersionSwitch } from "@/src/components/version-switch";
+
+const navItems = [
+  { id: "accueil", label: "Accueil" },
+  { id: "projets", label: "Projets" },
+  { id: "ou-j-ai-bosse", label: "Où j’ai bossé" },
+  { id: "contact", label: "Contact" },
+];
 
 export default function Home() {
   return (
-    <>
-      <Splash />
-      <CustomCursor />
-
-      <a
-        href="#competences"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-full focus:bg-surface focus:px-5 focus:py-3"
-      >
-        Aller au contenu
-      </a>
-
-      <Header />
-      <main className="overflow-x-clip">
-        <Hero />
-        <Marquee />
-        <Skills />
-        <Missions />
-        <Contact />
-      </main>
-      <Footer />
-    </>
+    <div className="flex flex-wrap items-start overflow-x-clip bg-paper text-ink md:flex-nowrap">
+      <SideNav items={navItems} />
+      <div className="w-full min-w-0 md:w-auto md:flex-1">
+        <main>
+          <Hero />
+          <About />
+          <Projects />
+          <Career />
+          <Contact />
+        </main>
+        <footer className="mx-auto flex max-w-310 flex-wrap items-center justify-between gap-4 border-t border-rule px-5 py-8 text-sm text-ink-muted sm:px-10">
+          <span className="flex gap-4">
+            <a
+              href={site.links.linkedin}
+              target="_blank"
+              rel="noopener"
+              className="hover:text-ink"
+            >
+              LinkedIn ↗
+            </a>
+            <a
+              href={site.links.github}
+              target="_blank"
+              rel="noopener"
+              className="hover:text-ink"
+            >
+              GitHub ↗
+            </a>
+          </span>
+          <span>
+            © {new Date().getFullYear()} {site.fullname}
+          </span>
+          <VersionSwitch current="v2" />
+        </footer>
+      </div>
+    </div>
   );
 }

@@ -32,6 +32,14 @@
 
   --cursor: #5a5a5a;
 
+  /* Design v2 éditorial noir et blanc */
+  --desk: #e9e9e7;
+  --paper: #ffffff;
+  --ink: #0a0a0a;
+  --ink-muted: #4a4a4a;
+  --ink-soft: #9a9a9a;
+  --rule: #d6d6d6;
+
   color-scheme: light;
 }
 
@@ -83,7 +91,15 @@
   --color-card-muted: var(--card-muted);
   --color-chip-border: var(--chip-border);
 
-  --font-sans: var(--font-urbanist), system-ui, sans-serif;
+  --color-desk: var(--desk);
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-ink-soft: var(--ink-soft);
+  --color-rule: var(--rule);
+
+  --font-sans: var(--font-text-figtree), system-ui, sans-serif;
+  --font-display: var(--font-display-archivo), system-ui, sans-serif;
 
   --ease-curtain: cubic-bezier(0.76, 0, 0.24, 1);
 }
@@ -268,6 +284,22 @@ html.has-custom-cursor * {
   }
 }
 
+/* Bandeau « Écouter ✕ Proposer ✕ … » sous le titre Projets */
+.approach-track {
+  animation: marquee 60s linear infinite;
+}
+
+.spin-cross {
+  display: inline-block;
+  animation: spin-cross 3s linear infinite;
+}
+
+@keyframes spin-cross {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 .typing-caret {
   animation: caret-blink 1s steps(1) infinite;
 }
@@ -290,6 +322,8 @@ html.has-custom-cursor * {
 
   .badge-spin,
   .marquee-track,
+  .approach-track,
+  .spin-cross,
   .typing-caret,
   .splash-letter {
     animation: none !important;

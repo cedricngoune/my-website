@@ -157,6 +157,14 @@ export const site = {
 
   /* --- Portfolio v2 (design éditorial noir et blanc) --- */
   heroTitle: ["Développeur", "web digital"],
+  heroTagline: { start: "Je crée des sites web", emphasis: "qui vous ressemblent." },
+  manifesto:
+    "J’aime créer des sites qui révèlent le potentiel de votre activité, tout en restant fidèles à ce dont vous avez vraiment besoin. J’écoute, je propose, puis je construis pour durer.",
+  aboutIntro: {
+    greeting: ["Hey, je suis", "Cédric."],
+    text: "Développeur full-stack, je crée des expériences web pour les agences, les startups et les artisans. Je commence par vous écouter, je vous propose des idées claires, puis je construis quelque chose de beau, simple à utiliser et fait pour durer.",
+    tech: "Côté technique : React, Next.js, Node.js, NestJS et Symfony, en équipe chez ELPEV Group et en mission pour Hermès, PMU ou Reforest’Action.",
+  },
   typedPrefix: "Je crée",
   typedPhrases: [
     "des sites web qui vous ressemblent.",

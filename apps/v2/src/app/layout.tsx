@@ -1,22 +1,13 @@
 import type { Metadata } from "next";
-import { Archivo, Figtree } from "next/font/google";
+import { Geist } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { site } from "@portfolio/content";
 import "./globals.css";
 
-/** Titres : Archivo en version large (axe wdth) */
-const display = Archivo({
+/** Une seule police pour tout le site, en graisse moyenne pour les titres */
+const geist = Geist({
   subsets: ["latin"],
-  axes: ["wdth"],
-  variable: "--font-display-archivo",
-  display: "swap",
-});
-
-/** Texte courant : Figtree, proche d'Avenir */
-const text = Figtree({
-  subsets: ["latin"],
-  style: ["normal", "italic"],
-  variable: "--font-text-figtree",
+  variable: "--font-geist",
   display: "swap",
 });
 
@@ -43,8 +34,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="fr" data-theme="light" className={`${display.variable} ${text.variable}`}>
-      <body className="bg-paper font-sans text-ink antialiased">
+    <html lang="fr" data-theme="light" className={geist.variable}>
+      <body className="bg-sand font-sans text-ink antialiased">
         {children}
         <Analytics />
       </body>

@@ -19,7 +19,7 @@ export function Missions() {
   }));
 
   return (
-    <section id="realisations" className="mx-auto max-w-[1240px] px-6 pb-10 pt-28 sm:px-8">
+    <section id="realisations" className="mx-auto max-w-310 px-6 pb-10 pt-28 sm:px-8">
       <div className="flex flex-wrap items-end justify-between gap-6">
         <div>
           <SectionLabel>Réalisations</SectionLabel>

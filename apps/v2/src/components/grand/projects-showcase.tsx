@@ -9,6 +9,8 @@ export type Work = {
   status: string;
   description: string;
   url: string;
+  /** Capture d'écran dans public/previews (absente : aperçu en direct) */
+  image?: string;
 };
 
 /** Un projet à la fois : nom et description à gauche, grand aperçu à droite, onglets en bas. */
@@ -45,7 +47,19 @@ export function ProjectsShowcase({ works }: { works: Work[] }) {
             </span>
           </a>
         </div>
-        <ProjectPreview key={work.url} name={work.name} url={work.url} />
+        {/* Toutes les captures sont posées l'une sur l'autre : elles se chargent ensemble
+            à l'approche de la section, et changer d'onglet est instantané. */}
+        <div className="relative aspect-16/10">
+          {works.map((item, index) => (
+            <ProjectPreview
+              key={item.url}
+              name={item.name}
+              url={item.url}
+              image={item.image}
+              active={index === current}
+            />
+          ))}
+        </div>
       </div>
 
       <div className="grid gap-4" style={{ gridTemplateColumns: `repeat(${works.length}, minmax(0, 1fr))` }}>

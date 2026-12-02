@@ -62,7 +62,10 @@ export function Intro() {
 }
 
 export function Projects() {
-  const works: Work[] = site.clientWorks.map((work) => ({ ...work }));
+  const works: Work[] = site.clientWorks.map(({ preview, ...work }) => ({
+    ...work,
+    image: findPreview(preview),
+  }));
 
   return (
     <section id="projets" className={`${container} flex min-h-svh scroll-mt-0 flex-col gap-12 pb-24 pt-24 md:pb-32 md:pt-36`} data-reveal>
@@ -83,6 +86,13 @@ export function About() {
       </div>
     </section>
   );
+}
+
+/** Capture d'écran du projet dans public/previews ; sans fichier, l'aperçu retombe sur le site en direct. */
+function findPreview(slug: string | undefined) {
+  if (!slug) return undefined;
+  const file = `/previews/${slug}.webp`;
+  return existsSync(path.join(process.cwd(), "public", file)) ? file : undefined;
 }
 
 /** Cherche le logo dans public/logos (svg, png ou webp) ; sans fichier, la carte affiche les initiales. */

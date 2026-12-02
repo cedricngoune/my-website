@@ -13,8 +13,7 @@ const navLinks = [
 
 /**
  * En-tête : pastille CN, nom en gras, petites phrases qui défilent, et bouton burger.
- * Il s'inverse selon le fond qu'il survole (mode « différence ») et une fine barre montre
- * l'avancée de la lecture. Le menu s'ouvre en plein écran, en dehors du mode « différence ».
+ * Il s'inverse selon le fond qu'il survole (mode « différence »). Le menu s'ouvre en plein écran, en dehors du mode « différence ».
  */
 export function SiteHeader({
   firstname,
@@ -43,14 +42,13 @@ export function SiteHeader({
     <>
       <header className="site-header absolute inset-x-0 top-0 z-40 md:fixed">
         <div className="mx-auto flex w-full max-w-[1440px] items-start justify-between gap-6 px-6 py-6 md:px-12">
-          <div className="flex min-w-0 flex-col gap-2">
+          <div className="flex min-w-0 flex-col">
             <a href="#accueil" className="flex items-center gap-3" aria-label={`${firstname} ${lastname}, retour en haut`}>
               <CnBadge className="size-10 shrink-0 md:size-11" />
               <span className="font-avenir text-[19px] font-black uppercase leading-[0.95] tracking-[-0.01em] md:text-[22px]">
                 {firstname} {lastname}
               </span>
             </a>
-            <HeaderTips tips={tips} />
           </div>
           <button
             type="button"
@@ -67,8 +65,14 @@ export function SiteHeader({
             <span className="sr-only">Ouvrir le menu</span>
           </button>
         </div>
-        <span aria-hidden="true" className="read-progress block h-0.5 bg-white" style={{ transform: "scaleX(0)" }} />
       </header>
+
+      {/* Les tips restent en haut de la page : ils défilent avec elle, sans suivre l'en-tête */}
+      <div className="site-header pointer-events-none absolute inset-x-0 top-0 z-40">
+        <div className="mx-auto w-full max-w-[1440px] px-6 pt-[72px] md:px-12 md:pt-[76px]">
+          <HeaderTips tips={tips} />
+        </div>
+      </div>
 
       <div
         id="menu-plein-ecran"

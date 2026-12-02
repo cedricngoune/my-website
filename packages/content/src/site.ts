@@ -214,6 +214,14 @@ export const site = {
         "Le site vitrine d’une pharmacie de quartier : informations pratiques, services et contact.",
       url: "https://pharmacieducentre.netlify.app/",
     },
+    {
+      name: "Les Parfums Nesuz",
+      category: "Boutique en ligne",
+      status: "Maintenance",
+      description:
+        "La boutique en ligne d’une maison de parfums parisienne : remise en service après une panne, sécurisation du site et suivi des mises à jour.",
+      url: "https://www.lesparfumsnesuz.com/",
+    },
   ],
 
   contact: {

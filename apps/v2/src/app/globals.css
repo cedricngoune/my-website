@@ -365,30 +365,31 @@ html.has-custom-cursor * {
 }
 
 /* Chargement de la page : le titre monte ligne par ligne depuis un masque, le reste apparaît en fondu */
-.load-line-mask {
-  display: block;
-  overflow: hidden;
-  padding-block: 0.1em;
-  margin-block: -0.1em;
-}
-.load-line {
-  display: block;
-  animation: load-line-up 0.9s cubic-bezier(0.22, 1, 0.36, 1) var(--load-delay, 0s) both;
-}
 .load-fade {
   animation: load-fade-in 0.8s ease-out var(--load-delay, 0s) both;
-}
-@keyframes load-line-up {
-  from { transform: translateY(110%); }
-  to { transform: none; }
 }
 @keyframes load-fade-in {
   from { opacity: 0; transform: translateY(12px); }
   to { opacity: 1; transform: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .load-line,
   .load-fade {
     animation: none;
   }
+}
+
+/* Titre de l'accueil façon « Matrix » (voir decode-title.tsx) */
+.decode-char { position: relative; display: inline-block; }
+.decode-final { visibility: hidden; }
+.decode-glyph { position: absolute; inset: 0; display: flex; justify-content: center; }
+.decode-char.is-scrambling .decode-glyph {
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-weight: 400;
+  color: var(--ink-muted);
+}
+/* Avant le démarrage du JS, le titre est masqué ; filet de sécurité : il s'affiche après 2,5 s quoi qu'il arrive */
+.decode-pending .decode-glyph { opacity: 0; animation: decode-fallback 0s linear 2.5s forwards; }
+@keyframes decode-fallback { to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .decode-pending .decode-glyph { opacity: 1; animation: none; }
 }

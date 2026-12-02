@@ -1,4 +1,3 @@
-import type React from "react";
 import { existsSync } from "node:fs";
 import path from "node:path";
 import { site } from "@portfolio/content";
@@ -6,6 +5,7 @@ import { AboutHeading } from "@/src/components/grand/about-heading";
 import { CareerPicker, type CareerMission } from "@/src/components/grand/career-picker";
 import { CopyButton, pill } from "@/src/components/grand/copy-button";
 import { Manifesto } from "@/src/components/grand/manifesto";
+import { DecodeTitle } from "@/src/components/grand/decode-title";
 import { ScrollHint } from "@/src/components/grand/scroll-hint";
 import { ProjectsShowcase, type Work } from "@/src/components/grand/projects-showcase";
 import { Eyebrow, container, splitTitle } from "@/src/components/grand/ui";
@@ -23,7 +23,7 @@ const smallCaps = "text-xs uppercase tracking-[0.12em]";
 export function Hero() {
   return (
     <section id="accueil" className={`${container} flex min-h-svh flex-col justify-between gap-16 py-8`}>
-      <header className="load-fade flex flex-wrap items-start justify-between gap-6 [--load-delay:0.9s]">
+      <header className="load-fade flex flex-wrap items-start justify-between gap-6 [--load-delay:1.45s]">
         <a href="#accueil" className="text-lg font-medium uppercase leading-tight tracking-[0.02em]">
           {site.firstname}
           <br />
@@ -39,21 +39,13 @@ export function Hero() {
       </header>
 
       <div className="flex flex-col gap-7">
-        <h1 className={splitTitle}>
-          {site.heroTitle.map((line, index) => (
-            <span key={line} className={`load-line-mask ${index === 1 ? "self-end" : ""}`}>
-              <span className="load-line" style={{ "--load-delay": `${0.15 + index * 0.3}s` } as React.CSSProperties}>
-                {line}
-              </span>
-            </span>
-          ))}
-        </h1>
-        <p className="load-fade self-end [--load-delay:0.75s] text-[clamp(22px,2.2vw,30px)] font-medium leading-snug tracking-[-0.01em]">
+        <DecodeTitle lines={site.heroTitle} />
+        <p className="load-fade self-end [--load-delay:1.3s] text-[clamp(22px,2.2vw,30px)] font-medium leading-snug tracking-[-0.01em]">
           {site.heroTagline.start} <span className="border-b-2 border-ink">{site.heroTagline.emphasis}</span>
         </p>
       </div>
 
-      <div className={`load-fade grid items-end gap-6 [--load-delay:0.9s] md:grid-cols-2 ${smallCaps}`}>
+      <div className={`load-fade grid items-end gap-6 [--load-delay:1.45s] md:grid-cols-2 ${smallCaps}`}>
         <p className="leading-[1.7]">
           {site.job}
           <br />

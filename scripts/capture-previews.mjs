@@ -29,7 +29,8 @@ await mkdir(outDir, { recursive: true });
 
 for (const { url, slug } of works) {
   await page.goto(url, { waitUntil: "load", timeout: 60_000 });
-  await page.waitForTimeout(3_000); // animations d'entrée, polices, images
+  await page.waitForTimeout(3_000); // animations d'entrée, polices, images (et popups différées)
+  await hidePopups(page);
   const png = await page.screenshot({ type: "png" });
   const file = path.join(outDir, `${slug}.webp`);
   const { size } = await sharp(png).webp({ quality: 80 }).toFile(file);
@@ -37,3 +38,37 @@ for (const { url, slug } of works) {
 }
 
 await browser.close();
+
+/**
+ * Retire les popups (newsletter, cookies, fenêtres modales) avant la capture :
+ * touche Échap, puis masquage des boîtes de dialogue et des calques fixes
+ * qui couvrent une grande partie de l'écran. L'en-tête fixe, petit, est gardé.
+ */
+async function hidePopups(page) {
+  await page.keyboard.press("Escape").catch(() => {});
+  await page.evaluate(() => {
+    const popupPattern = /newsletter|popup|pop-up|modal|klaviyo|privy|omnisend|mailchimp|sendinblue|brevo|cookie|consent|overlay|lightbox/i;
+    const hide = (element) => element.style.setProperty("display", "none", "important");
+    const screenArea = window.innerWidth * window.innerHeight;
+
+    for (const element of document.querySelectorAll("body *")) {
+      const style = getComputedStyle(element);
+      const label = `${element.id} ${typeof element.className === "string" ? element.className : ""}`;
+      const isDialog = element.matches("dialog[open], [role='dialog'], [aria-modal='true']");
+      const isFloating = style.position === "fixed" || style.position === "sticky";
+      if (isDialog || (isFloating && popupPattern.test(label))) {
+        hide(element);
+        continue;
+      }
+      if (style.position === "fixed") {
+        const box = element.getBoundingClientRect();
+        if (box.width * box.height > screenArea * 0.3) hide(element);
+      }
+    }
+    // Les popups bloquent souvent le défilement de la page
+    for (const element of [document.documentElement, document.body]) {
+      element.style.setProperty("overflow", "auto", "important");
+    }
+  });
+  await page.waitForTimeout(500);
+}

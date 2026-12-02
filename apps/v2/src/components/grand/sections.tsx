@@ -28,7 +28,7 @@ function GhostWord({ children }: { children: string }) {
 }
 
 export function Header() {
-  return <SiteHeader firstname={site.firstname} lastname="Ngouné" />;
+  return <SiteHeader firstname={site.firstname} lastname="Ngouné" tips={site.tips} />;
 }
 
 export function Hero() {

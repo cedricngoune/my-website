@@ -14,7 +14,7 @@ const geist = Geist({
 /** Repli d'Avenir Next (titre de l'accueil et jeux) sur les appareils qui ne l'ont pas */
 const nunito = Nunito_Sans({
   subsets: ["latin"],
-  weight: ["400", "600", "700"],
+  weight: ["400", "600", "700", "900"],
   variable: "--font-nunito",
   display: "swap",
 });

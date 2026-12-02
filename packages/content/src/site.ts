@@ -157,6 +157,19 @@ export const site = {
 
   /* --- Portfolio v2 (design éditorial noir et blanc) --- */
   heroTitle: ["Développeur", "web digital"],
+  /** Petites phrases qui défilent sous le nom, dans l'en-tête */
+  tips: [
+    "Coder, c'est changer le monde.",
+    "C'est en marchant qu'on trouve des marchés (^^)",
+    "Ça marche sur ma machine. Promis.",
+    "Un bug corrigé en cache toujours un autre.",
+    "Le café est une dépendance de production.",
+    "Le cloud, c'est l'ordinateur de quelqu'un d'autre.",
+    "Le meilleur code est celui qu'on n'écrit pas.",
+    "Ctrl+S avant tout, même dans la vie.",
+    "Un site rapide, c'est un client qui reste.",
+    "Commencer petit, livrer souvent.",
+  ],
   heroTagline: { start: "Je crée des sites web", emphasis: "qui vous ressemblent." },
   manifesto:
     "J’aime créer des sites qui révèlent le potentiel de votre activité, tout en restant fidèles à ce dont vous avez vraiment besoin. J’écoute, je propose, puis je construis pour durer.",

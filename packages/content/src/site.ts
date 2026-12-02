@@ -205,6 +205,8 @@ export const site = {
       description:
         "Le site d’un restaurant guinéen à Paris : la carte, la formule du midi et la réservation de table en quelques secondes.",
       url: "https://maquis18-mauve.vercel.app/",
+      /** Capture : apps/v2/public/previews/maquis-18.webp (yarn previews) */
+      preview: "maquis-18",
     },
     {
       name: "Pharmacie du Centre",
@@ -213,6 +215,8 @@ export const site = {
       description:
         "Le site vitrine d’une pharmacie de quartier : informations pratiques, services et contact.",
       url: "https://pharmacieducentre.netlify.app/",
+      /** Capture : apps/v2/public/previews/pharmacie-du-centre.webp (yarn previews) */
+      preview: "pharmacie-du-centre",
     },
     {
       name: "Les Parfums Nesuz",
@@ -221,6 +225,8 @@ export const site = {
       description:
         "La boutique en ligne d’une maison de parfums parisienne : remise en service après une panne, sécurisation du site et suivi des mises à jour.",
       url: "https://www.lesparfumsnesuz.com/",
+      /** Capture : apps/v2/public/previews/les-parfums-nesuz.webp (yarn previews) */
+      preview: "les-parfums-nesuz",
     },
   ],
 

@@ -14,7 +14,7 @@ export function MarqueeBand({ services, techs }: { services: string[]; techs: st
         <div key={index} className={`marquee-track flex w-max ${row.className}`}>
           {[0, 1].map((copy) => (
             <span key={copy} className="whitespace-nowrap pr-8">
-              {row.items.map((item) => `${item} ✳ `).join("")}
+              {row.items.map((item) => `${item} • `).join("")}
             </span>
           ))}
         </div>

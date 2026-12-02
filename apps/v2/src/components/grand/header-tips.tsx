@@ -7,7 +7,7 @@ export function HeaderTips({ tips }: { tips: readonly string[] }) {
   const [index, setIndex] = useState(0);
 
   useEffect(() => {
-    const timer = window.setInterval(() => setIndex((i) => (i + 1) % tips.length), 3800);
+    const timer = window.setInterval(() => setIndex((i) => (i + 1) % tips.length), 6000);
     return () => window.clearInterval(timer);
   }, [tips.length]);
 

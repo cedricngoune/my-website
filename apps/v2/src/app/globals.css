@@ -434,10 +434,10 @@ html.has-custom-cursor * {
 }
 
 /* Petites phrases de l'en-tête : chacune monte en place, puis s'efface */
-.tip-line { animation: tip-in 3.8s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.tip-line { animation: tip-in 6s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
 @keyframes tip-in {
   0% { transform: translateY(110%); opacity: 0; }
-  10%, 88% { transform: translateY(0); opacity: 1; }
+  6%, 93% { transform: translateY(0); opacity: 1; }
   100% { transform: translateY(-110%); opacity: 0; }
 }
 

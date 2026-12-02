@@ -105,6 +105,7 @@
   --color-rule: var(--rule);
 
   --font-sans: var(--font-geist), "Helvetica Neue", Arial, sans-serif;
+  --font-avenir: "Avenir Next", "Avenir", var(--font-nunito), "Helvetica Neue", Arial, sans-serif;
 
   --ease-curtain: cubic-bezier(0.76, 0, 0.24, 1);
 }
@@ -341,19 +342,6 @@ html.has-custom-cursor * {
   }
 }
 
-/* Apparition douce des sections (activée seulement quand le JS est prêt) */
-.reveal-ready [data-reveal] {
-  opacity: 0;
-  transform: translateY(60px);
-  transition:
-    opacity 0.8s ease-out,
-    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.reveal-ready [data-reveal].is-revealed {
-  opacity: 1;
-  transform: none;
-}
-
 /* Photo « À propos » : noir et blanc, bords fondus dans le fond, comme un tirage qui se développe */
 .photo-faded {
   -webkit-mask-image:
@@ -392,4 +380,150 @@ html.has-custom-cursor * {
 @keyframes decode-fallback { to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) {
   .decode-pending .decode-glyph { opacity: 1; animation: none; }
+}
+
+/* =====================================================================
+   Style « Trait et défilement »
+   Traits dessinés à la main, contenus qui montent au scroll, mots géants en filigrane.
+   Les effets liés au scroll utilisent animation-timeline (CSS) : sans support,
+   le contenu s'affiche simplement, sans mouvement.
+   ================================================================== */
+
+/* Trait qui se dessine au chargement (path avec pathLength="1") */
+.draw-line {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draw-line 1s cubic-bezier(0.65, 0, 0.35, 1) var(--draw-delay, 0s) forwards;
+}
+@keyframes draw-line {
+  to { stroke-dashoffset: 0; }
+}
+
+/* Bandeaux défilants : lettres pleines, puis en contour */
+.marquee-outline {
+  color: transparent;
+  -webkit-text-stroke: 1.2px var(--ink);
+}
+.marquee-track.is-reverse {
+  animation-direction: reverse;
+  animation-duration: 40s;
+}
+
+/* Mot géant très pâle derrière chaque section */
+.ghost-word {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  margin-top: -0.5em;
+  font-size: min(26vw, 380px);
+  font-weight: 500;
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: -0.05em;
+  color: #dfdfdb;
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+}
+
+/* Menu : s'inverse selon le fond qu'il survole */
+.site-header {
+  mix-blend-mode: difference;
+  color: #fff;
+}
+
+/* Survol des services : chaque illustration a son petit mouvement */
+.service-row svg * { transform-box: fill-box; transform-origin: center; }
+.service-row .ill-plus,
+.service-row .ill-arrows,
+.service-row .ill-top { transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.service-row .ill-arrows { transform-box: view-box; transform-origin: 32px 36px; }
+.service-row:hover .ill-plus { transform: rotate(90deg); }
+.service-row:hover .ill-arrows { transform: rotate(180deg); }
+.service-row:hover .ill-gear { animation: badge-spin 3s linear infinite; }
+.service-row:hover .ill-top { transform: translateY(-5px); }
+.service-row .ill-strike { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 0.45s ease; }
+.service-row:hover .ill-strike { stroke-dashoffset: 0; }
+
+@supports (animation-timeline: view()) {
+  /* Monte en douceur en entrant dans l'écran */
+  .sd-rise {
+    animation: sd-rise linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 28%;
+  }
+  /* Filet qui se trace de gauche à droite */
+  .sd-rule {
+    transform-origin: left;
+    animation: sd-scale-x linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 30%;
+  }
+  /* Trait à main levée qui se dessine au scroll */
+  .sd-draw {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: draw-line linear both;
+    animation-timeline: view();
+    animation-range: entry 60% cover 45%;
+  }
+  /* Carte qui grandit dans son cadre */
+  .sd-grow {
+    animation: sd-grow linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 45%;
+  }
+  .ghost-word {
+    animation: sd-ghost linear both;
+    animation-timeline: view();
+  }
+  /* Barre de lecture sous le menu */
+  .read-progress {
+    transform-origin: left;
+    animation: sd-scale-x linear both;
+    animation-timeline: scroll(root);
+  }
+}
+@keyframes sd-rise {
+  from { opacity: 0; transform: translateY(60px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes sd-scale-x {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@keyframes sd-grow {
+  from { transform: scale(0.86); border-radius: 56px; }
+  to { transform: none; border-radius: 28px; }
+}
+@keyframes sd-ghost {
+  from { transform: translateX(12%); }
+  to { transform: translateX(-22%); }
+}
+
+/* Mini-jeux */
+.game-line.is-wrong,
+.game-chip.is-wrong { color: var(--ink-soft); text-decoration: line-through; }
+.game-chip.is-wrong { border-color: var(--ink-dim); }
+.next-link {
+  background-image: linear-gradient(var(--ink), var(--ink));
+  background-size: 100% 1px;
+  background-position: 0 calc(100% - 10px);
+  background-repeat: no-repeat;
+  transition: background-size 0.35s ease;
+}
+.next-link:hover { background-size: 0 1px; }
+.next-link svg { transition: transform 0.35s ease; }
+.next-link:hover svg { transform: translateX(5px); }
+
+@media (prefers-reduced-motion: reduce) {
+  .draw-line,
+  .sd-draw { animation: none; stroke-dashoffset: 0; }
+  .sd-rise,
+  .sd-rule,
+  .sd-grow,
+  .ghost-word,
+  .read-progress { animation: none !important; }
+  .service-row:hover .ill-gear { animation: none; }
 }

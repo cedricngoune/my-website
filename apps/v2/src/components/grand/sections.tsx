@@ -1,60 +1,55 @@
 import { existsSync } from "node:fs";
 import path from "node:path";
+import Image from "next/image";
 import { site } from "@portfolio/content";
-import { AboutHeading } from "@/src/components/grand/about-heading";
 import { CareerPicker, type CareerMission } from "@/src/components/grand/career-picker";
 import { CopyButton, pill } from "@/src/components/grand/copy-button";
-import { Manifesto } from "@/src/components/grand/manifesto";
 import { DecodeTitle } from "@/src/components/grand/decode-title";
-import { ScrollHint } from "@/src/components/grand/scroll-hint";
-import { ProjectsShowcase, type Work } from "@/src/components/grand/projects-showcase";
+import { HandArrow, HandCircle, HandUnderline } from "@/src/components/grand/hand-drawn";
+import { Manifesto } from "@/src/components/grand/manifesto";
+import { MarqueeBand } from "@/src/components/grand/marquee-band";
+import { MiniGames } from "@/src/components/grand/mini-games";
+import { ProjectsGrid, type Work } from "@/src/components/grand/projects-grid";
+import { ScrollBadge } from "@/src/components/grand/scroll-badge";
+import { ServiceIcon } from "@/src/components/grand/service-icon";
+import { SiteHeader } from "@/src/components/grand/site-header";
 import { Eyebrow, container, splitTitle } from "@/src/components/grand/ui";
 import { VersionSwitch } from "@/src/components/version-switch";
 
-const navLinks = [
-  { href: "#projets", label: "Projets" },
-  { href: "#a-propos", label: "À propos" },
-  { href: "#parcours", label: "Parcours" },
-  { href: "#contact", label: "Contact" },
-];
+const sectionSpacing = "relative pb-24 pt-24 md:pb-32 md:pt-36";
 
-const smallCaps = "text-xs uppercase tracking-[0.12em]";
+/** Mot géant très pâle qui glisse derrière la section pendant le défilement. */
+function GhostWord({ children }: { children: string }) {
+  return (
+    <span aria-hidden="true" className="ghost-word">
+      {children}
+    </span>
+  );
+}
+
+export function Header() {
+  return <SiteHeader firstname={site.firstname} lastname="Ngouné" />;
+}
 
 export function Hero() {
   return (
-    <section id="accueil" className={`${container} flex min-h-svh flex-col justify-between gap-16 py-8`}>
-      <header className="load-fade flex flex-wrap items-start justify-between gap-6 [--load-delay:1.45s]">
-        <a href="#accueil" className="text-lg font-medium uppercase leading-tight tracking-[0.02em]">
-          {site.firstname}
-          <br />
-          Ngouné
-        </a>
-        <nav aria-label="Navigation principale" className="flex flex-wrap gap-x-4 gap-y-2 text-[12px] uppercase tracking-[0.12em] md:gap-10 md:text-[13px]">
-          {navLinks.map((link) => (
-            <a key={link.href} href={link.href} className="transition-opacity hover:opacity-60">
-              {link.label}
-            </a>
-          ))}
-        </nav>
-      </header>
-
-      <div className="flex flex-col gap-7">
-        <DecodeTitle lines={site.heroTitle} />
-        <p className="load-fade self-end [--load-delay:1.3s] text-[clamp(22px,2.2vw,30px)] font-medium leading-snug tracking-[-0.01em]">
-          {site.heroTagline.start} <span className="border-b-2 border-ink">{site.heroTagline.emphasis}</span>
-        </p>
-      </div>
-
-      <div className={`load-fade grid items-end gap-6 [--load-delay:1.45s] md:grid-cols-2 ${smallCaps}`}>
-        <p className="leading-[1.7]">
-          {site.job}
-          <br />
-          Le Vésinet, Île-de-France
-        </p>
-        <ScrollHint />
+    <section id="accueil" className={`${container} flex min-h-svh flex-col justify-end gap-10 pb-10 pt-36`}>
+      <DecodeTitle
+        lines={site.heroTitle}
+        className="flex flex-col font-avenir text-[clamp(40px,9.6vw,148px)] font-bold uppercase leading-[0.92] tracking-[-0.03em]"
+      />
+      <p className="load-fade self-end [--load-delay:1.3s] text-[clamp(22px,2.2vw,30px)] font-medium leading-snug tracking-[-0.01em]">
+        {site.heroTagline.start} <HandUnderline delay={1.8}>{site.heroTagline.emphasis}</HandUnderline>
+      </p>
+      <div className="load-fade flex justify-end [--load-delay:1.6s]">
+        <ScrollBadge href="#projets" />
       </div>
     </section>
   );
+}
+
+export function Marquee() {
+  return <MarqueeBand services={site.services.map((service) => service.title)} techs={site.marqueeTechs} />;
 }
 
 export function Intro() {
@@ -65,21 +60,69 @@ export function Projects() {
   const works: Work[] = site.clientWorks.map((work) => ({ ...work }));
 
   return (
-    <section id="projets" className={`${container} flex min-h-svh scroll-mt-0 flex-col gap-12 pb-24 pt-24 md:pb-32 md:pt-36`} data-reveal>
-      <Eyebrow>Projets</Eyebrow>
-      <ProjectsShowcase works={works} />
+    <section id="projets" className={sectionSpacing}>
+      <GhostWord>Projets</GhostWord>
+      <div className={`${container} relative flex flex-col gap-12`}>
+        <Eyebrow>Projets</Eyebrow>
+        <ProjectsGrid works={works} />
+      </div>
     </section>
   );
 }
 
 export function About() {
+  const { greeting, text, servicesTitle, servicesIntro } = site.aboutIntro;
+
   return (
-    <section id="a-propos" className={`${container} flex min-h-svh flex-col gap-14 overflow-x-clip pb-24 pt-24 md:pb-32 md:pt-36`} data-reveal>
-      <Eyebrow>À propos</Eyebrow>
-      <AboutHeading lines={site.aboutIntro.greeting} photo={site.photo} name={site.fullname} />
-      <div className="mt-10 grid gap-10 md:grid-cols-3 md:gap-16">
-        <p className="max-w-[560px] text-[22px] leading-relaxed md:col-span-2">{site.aboutIntro.text}</p>
-        <p className="text-[17px] leading-[1.7] text-ink-muted">{site.aboutIntro.tech}</p>
+    <section id="a-propos" className={sectionSpacing}>
+      <GhostWord>À propos</GhostWord>
+      <div className={`${container} relative flex flex-col gap-14`}>
+        <Eyebrow>À propos</Eyebrow>
+        <div className="grid items-center gap-12 md:grid-cols-[minmax(0,1fr)_320px]">
+          <div className="flex flex-col gap-8">
+            <h2 className="sd-rise text-[clamp(48px,8vw,120px)] font-medium uppercase leading-[0.92] tracking-[-0.035em]">
+              {greeting[0]}
+              <br />
+              {greeting[1]}
+            </h2>
+            <p className="sd-rise max-w-[620px] text-[22px] leading-relaxed">
+              {text.start} <HandCircle padX={12} padY={18}>{text.emphasis}</HandCircle> {text.end}
+            </p>
+          </div>
+          <div className="sd-grow w-full max-w-[320px] overflow-hidden rounded-[28px]">
+            <Image
+              src={site.photo}
+              alt={`Portrait de ${site.fullname}`}
+              width={320}
+              height={400}
+              className="photo-faded aspect-[4/5] w-full object-cover object-[50%_30%] grayscale"
+            />
+          </div>
+        </div>
+
+        <div className="sd-rise mt-6 flex flex-wrap items-end justify-between gap-x-12 gap-y-4">
+          <h3 className="text-[clamp(32px,3.6vw,52px)] font-medium uppercase leading-none tracking-[-0.03em]">
+            {servicesTitle[0]}
+            <br />
+            {servicesTitle[1]}
+          </h3>
+          <p className="max-w-[420px] text-lg leading-relaxed text-ink-muted">{servicesIntro}</p>
+        </div>
+        <ul className="relative -mt-4">
+          <span aria-hidden="true" className="sd-rule absolute inset-x-0 top-0 h-px bg-ink" />
+          {site.services.map((service) => (
+            <li
+              key={service.id}
+              className="service-row sd-rise flex items-center gap-6 border-b border-rule py-5 transition-[padding] duration-400 hover:pl-3"
+            >
+              <ServiceIcon id={service.id} />
+              <div className="flex flex-col gap-1">
+                <strong className="text-2xl font-medium">{service.title}</strong>
+                <span className="text-[15px] text-ink-muted">{service.text}</span>
+              </div>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );
@@ -107,12 +150,17 @@ export function Career() {
   }));
 
   return (
-    <section id="parcours" className={`${container} flex min-h-svh flex-col gap-14 pb-24 pt-24 md:pb-32 md:pt-36`} data-reveal>
-      <Eyebrow>Parcours</Eyebrow>
-      <h2 className="text-[clamp(44px,6.6vw,96px)] font-medium uppercase leading-[0.95] tracking-[-0.03em]">
-        Où j’ai bossé
-      </h2>
-      <CareerPicker missions={missions} />
+    <section id="parcours" className={sectionSpacing}>
+      <GhostWord>Parcours</GhostWord>
+      <div className={`${container} relative flex flex-col gap-14`}>
+        <Eyebrow>Parcours</Eyebrow>
+        <h2 className="sd-rise text-[clamp(44px,6.6vw,96px)] font-medium uppercase leading-[0.95] tracking-[-0.03em]">
+          Où j’ai bossé
+        </h2>
+        <div className="sd-rise flex flex-col gap-14">
+          <CareerPicker missions={missions} />
+        </div>
+      </div>
     </section>
   );
 }
@@ -142,28 +190,57 @@ export function Contact() {
   ];
 
   return (
-    <section id="contact" className={`${container} flex min-h-svh flex-col justify-between gap-12 pb-8 pt-24 md:pt-36`} data-reveal>
-      <Eyebrow>Contact</Eyebrow>
-      <h2 className={splitTitle}>
-        <span>Travaillons</span>
-        <span className="self-end">ensemble.</span>
-      </h2>
-      <div className="w-full max-w-[640px] self-end border-t border-ink">
-        {rows.map((row) => (
-          <div key={row.label} className="grid grid-cols-[1fr_auto] items-center gap-4 border-b border-rule py-4 sm:grid-cols-[110px_1fr_auto]">
-            <span className={`${smallCaps} text-ink-muted`}>{row.label}</span>
-            <span className="col-start-1 row-start-2 text-[17px] sm:col-start-auto sm:row-start-auto">{row.value}</span>
-            <span className="row-span-2 justify-self-end sm:row-span-1">{row.action}</span>
+    <section id="contact" className={sectionSpacing}>
+      <GhostWord>Contact</GhostWord>
+      <div className={`${container} relative flex flex-col gap-12`}>
+        <Eyebrow>Contact</Eyebrow>
+        <h2 className={`${splitTitle} sd-rise`}>
+          <span>Travaillons</span>
+          <span className="self-end">
+            <HandCircle padX={5} padY={16}>
+              ensemble.
+            </HandCircle>
+          </span>
+        </h2>
+        <div className="sd-rise flex w-full items-start justify-end gap-6">
+          <HandArrow className="mt-2 hidden h-[70px] w-[150px] shrink-0 md:block" />
+          <div className="w-full max-w-[640px] border-t border-ink">
+            {rows.map((row) => (
+              <div key={row.label} className="grid grid-cols-[1fr_auto] items-center gap-4 border-b border-rule py-4 sm:grid-cols-[110px_1fr_auto]">
+                <span className="text-xs uppercase tracking-[0.12em] text-ink-muted">{row.label}</span>
+                <span className="col-start-1 row-start-2 text-[17px] sm:col-start-auto sm:row-start-auto">{row.value}</span>
+                <span className="row-span-2 justify-self-end sm:row-span-1">{row.action}</span>
+              </div>
+            ))}
           </div>
-        ))}
+        </div>
       </div>
-      <footer className={`grid items-center gap-4 md:grid-cols-2 ${smallCaps}`}>
-        <span>Le Vésinet, Île-de-France</span>
-        <span className="flex flex-wrap items-center gap-4 normal-case tracking-normal md:justify-end">
-          © {new Date().getFullYear()} {site.fullname}
+    </section>
+  );
+}
+
+export function Games() {
+  return (
+    <section id="jeu" aria-labelledby="jeu-titre" className="pb-20 pt-24 md:pt-32">
+      <div className={`${container} flex flex-col gap-10`}>
+        <Eyebrow>Petite pause</Eyebrow>
+        <MiniGames />
+      </div>
+    </section>
+  );
+}
+
+export function Footer() {
+  return (
+    <footer className={`${container} border-t border-rule`}>
+      <div className="flex flex-wrap items-center justify-between gap-4 py-8 text-xs uppercase tracking-[0.12em]">
+        <span>
+          © {new Date().getFullYear()} {site.fullname} · Tous droits réservés
+        </span>
+        <span className="normal-case tracking-normal">
           <VersionSwitch current="v2" />
         </span>
-      </footer>
-    </section>
+      </div>
+    </footer>
   );
 }

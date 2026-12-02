@@ -1,7 +1,7 @@
 export function Eyebrow({ children }: { children: React.ReactNode }) {
   return (
-    <p className="flex items-center gap-5 text-xs uppercase tracking-[0.14em]">
-      <span aria-hidden="true" className="h-px w-16 bg-ink" />
+    <p className="sd-rise relative flex items-center gap-5 text-xs uppercase tracking-[0.14em]">
+      <span aria-hidden="true" className="sd-rule h-px w-16 bg-ink" />
       {children}
     </p>
   );

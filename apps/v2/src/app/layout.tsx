@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist } from "next/font/google";
+import { Geist, Nunito_Sans } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { site } from "@portfolio/content";
 import "./globals.css";
@@ -8,6 +8,14 @@ import "./globals.css";
 const geist = Geist({
   subsets: ["latin"],
   variable: "--font-geist",
+  display: "swap",
+});
+
+/** Repli d'Avenir Next (titre de l'accueil et jeux) sur les appareils qui ne l'ont pas */
+const nunito = Nunito_Sans({
+  subsets: ["latin"],
+  weight: ["400", "600", "700"],
+  variable: "--font-nunito",
   display: "swap",
 });
 
@@ -34,7 +42,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="fr" data-theme="light" className={geist.variable}>
+    <html lang="fr" data-theme="light" className={`${geist.variable} ${nunito.variable}`}>
       <body className="bg-sand font-sans text-ink antialiased">
         {children}
         <Analytics />

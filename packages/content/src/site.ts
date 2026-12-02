@@ -162,9 +162,25 @@ export const site = {
     "J’aime créer des sites qui révèlent le potentiel de votre activité, tout en restant fidèles à ce dont vous avez vraiment besoin. J’écoute, je propose, puis je construis pour durer.",
   aboutIntro: {
     greeting: ["Hey, je suis", "Cédric."],
-    text: "Développeur full-stack, je crée des expériences web pour les agences, les startups et les artisans. Je commence par vous écouter, je vous propose des idées claires, puis je construis quelque chose de beau, simple à utiliser et fait pour durer.",
-    tech: "Côté technique : React, Next.js, Node.js, NestJS et Symfony, en équipe chez ELPEV Group et en mission pour Hermès, PMU ou Reforest’Action.",
+    /** Le mot `emphasis` est entouré d'un trait dessiné à la main */
+    text: {
+      start:
+        "Tout a commencé en 2018, avec ma toute première application mise en ligne. Depuis, j’ai travaillé pour des marques comme Hermès ou le PMU, et aujourd’hui chez Nanotera. Ce que j’en retiens : un bon site, c’est un site qui sert",
+      emphasis: "vraiment",
+      end: "ceux qui l’utilisent.",
+    },
+    servicesTitle: ["Les services", "que je propose"],
+    servicesIntro:
+      "De la première maquette aux petites retouches des années plus tard, je m’occupe de votre site de A à Z.",
   },
+  services: [
+    { id: "creation", title: "Création de site", text: "Un site vitrine ou une boutique, de la maquette à la mise en ligne." },
+    { id: "refonte", title: "Refonte", text: "Un site daté remis au goût du jour, plus rapide et lisible sur mobile." },
+    { id: "maintenance", title: "Maintenance", text: "Mises à jour, sauvegardes et petites modifications au fil de l’eau." },
+    { id: "bugs", title: "Correction de bugs", text: "Un formulaire qui n’envoie plus, une page cassée : je trouve et je répare." },
+    { id: "fonctionnalites", title: "Nouvelles fonctionnalités", text: "Réservation, paiement, espace client : votre site grandit avec vous." },
+  ],
+  marqueeTechs: ["React", "Next.js", "Node.js", "NestJS", "Symfony", "TypeScript"],
   typedPrefix: "Je crée",
   typedPhrases: [
     "des sites web qui vous ressemblent.",

@@ -17,7 +17,7 @@ const randomGlyph = () => GLYPHS[Math.floor(Math.random() * GLYPHS.length)];
  * Chaque lettre garde la largeur de la lettre finale, donc le titre ne bouge pas.
  * Sans JavaScript ou avec les animations réduites, le titre s'affiche directement.
  */
-export function DecodeTitle({ lines }: { lines: readonly string[] }) {
+export function DecodeTitle({ lines, className = "" }: { lines: readonly string[]; className?: string }) {
   const ref = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
@@ -69,7 +69,7 @@ export function DecodeTitle({ lines }: { lines: readonly string[] }) {
   }, []);
 
   return (
-    <h1 ref={ref} className={`${splitTitle} decode-pending`} aria-label={lines.join(" ")}>
+    <h1 ref={ref} className={`${className || splitTitle} decode-pending`} aria-label={lines.join(" ")}>
       {lines.map((line, lineIndex) => (
         <span key={line} aria-hidden="true" className={`whitespace-nowrap ${lineIndex === 1 ? "self-end" : ""}`}>
           {[...line].map((char, charIndex) => (

@@ -33,7 +33,7 @@ export function Header() {
 
 export function Hero() {
   return (
-    <section id="accueil" className={`${container} flex min-h-svh flex-col justify-end gap-10 pb-10 pt-36`}>
+    <section id="accueil" className={`${container} flex min-h-svh flex-col justify-end gap-10 pb-20 pt-36 md:pb-28`}>
       <DecodeTitle
         lines={site.heroTitle}
         className="flex flex-col font-avenir text-[clamp(40px,9.6vw,148px)] font-bold uppercase leading-[0.92] tracking-[-0.03em]"

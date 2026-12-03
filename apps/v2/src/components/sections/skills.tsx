@@ -38,7 +38,7 @@ export function Skills() {
           {tools.map(({ name, icon }) => (
             <li
               key={name}
-              className="flex flex-1 flex-col items-center gap-2.5 rounded-[18px] bg-surface px-2.5 py-[18px]"
+              className="flex flex-1 flex-col items-center gap-2.5 rounded-[18px] bg-surface px-2.5 py-4.5"
             >
               <svg
                 viewBox="0 0 24 24"

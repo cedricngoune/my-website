@@ -1,5 +1,4 @@
 import { site } from "@portfolio/content";
-import { VersionSwitch } from "@/src/components/version-switch";
 
 export function Footer() {
   return (
@@ -8,7 +7,7 @@ export function Footer() {
         <span>
           © {new Date().getFullYear()} {site.fullname}
         </span>
-        <VersionSwitch current="v2" />
+        {/* <VersionSwitch current="v2" /> */}
       </div>
     </footer>
   );

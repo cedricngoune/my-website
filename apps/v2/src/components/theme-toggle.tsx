@@ -11,7 +11,8 @@ function playSwitchSound(goingDark: boolean) {
   try {
     const Ctor =
       window.AudioContext ??
-      (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+      (window as unknown as { webkitAudioContext?: typeof AudioContext })
+        .webkitAudioContext;
     if (!Ctor) return;
     audioContext ??= new Ctor();
     const ctx = audioContext;
@@ -31,15 +32,13 @@ function playSwitchSound(goingDark: boolean) {
   } catch {}
 }
 
-/**
- * Bascule clair / sombre : le soleil se transforme en lune.
- * L'animation est pilotée en CSS par data-theme (.sun-rays, .sun-core, .moon-shadow).
- */
 export function ThemeToggle() {
   const [theme, setTheme] = useState<Theme>("light");
 
   useEffect(() => {
-    setTheme(document.documentElement.dataset.theme === "dark" ? "dark" : "light");
+    setTheme(
+      document.documentElement.dataset.theme === "dark" ? "dark" : "light",
+    );
   }, []);
 
   function switchTheme() {
@@ -52,7 +51,8 @@ export function ThemeToggle() {
     } catch {}
   }
 
-  const label = theme === "dark" ? "Passer en mode clair" : "Passer en mode sombre";
+  const label =
+    theme === "dark" ? "Passer en mode clair" : "Passer en mode sombre";
 
   return (
     <button
@@ -70,8 +70,20 @@ export function ThemeToggle() {
             <circle className="moon-shadow" cx="26" cy="4" r="7" fill="black" />
           </mask>
         </defs>
-        <circle className="sun-core" cx="12" cy="12" r="5" fill="currentColor" mask="url(#moon-cut)" />
-        <g className="sun-rays" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+        <circle
+          className="sun-core"
+          cx="12"
+          cy="12"
+          r="5"
+          fill="currentColor"
+          mask="url(#moon-cut)"
+        />
+        <g
+          className="sun-rays"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+        >
           <line x1="12" y1="1.5" x2="12" y2="3.5" />
           <line x1="12" y1="20.5" x2="12" y2="22.5" />
           <line x1="1.5" y1="12" x2="3.5" y2="12" />

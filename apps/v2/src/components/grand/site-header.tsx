@@ -3,6 +3,8 @@
 import { useEffect, useState } from "react";
 import { CnBadge } from "@/src/components/grand/cn-badge";
 import { HeaderTips } from "@/src/components/grand/header-tips";
+import { ChristmasHat } from "@/src/components/noel/christmas-hat";
+import { ThemeToggle } from "@/src/components/theme-toggle";
 
 const navLinks = [
   { href: "#projets", label: "Projets" },
@@ -25,6 +27,15 @@ export function SiteHeader({
   tips: readonly string[];
 }) {
   const [open, setOpen] = useState(false);
+  /* Au défilement, la pastille rétrécit et le nom se fond dans le CN */
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 40);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   useEffect(() => {
     if (!open) return;
@@ -40,16 +51,18 @@ export function SiteHeader({
 
   return (
     <>
-      <header className="site-header absolute inset-x-0 top-0 z-40 md:fixed">
+      <header className={`site-header fixed inset-x-0 top-0 z-40${scrolled ? " is-scrolled" : ""}`}>
         <div className="mx-auto flex w-full max-w-[1440px] items-start justify-between gap-6 px-6 py-6 md:px-12">
           <div className="flex min-w-0 flex-col">
             <a href="#accueil" className="flex items-center gap-3" aria-label={`${firstname} ${lastname}, retour en haut`}>
-              <CnBadge className="size-10 shrink-0 md:size-11" />
-              <span className="font-avenir text-[19px] font-black uppercase leading-[0.95] tracking-[-0.01em] md:text-[22px]">
+              <CnBadge className="header-badge size-10 shrink-0 md:size-11" />
+              <span className="header-name font-avenir text-[19px] font-black uppercase leading-[0.95] tracking-[-0.01em] md:text-[22px]">
                 {firstname} {lastname}
               </span>
             </a>
           </div>
+          <div className="flex shrink-0 items-center gap-4 md:gap-5">
+          <ThemeToggle />
           <button
             type="button"
             onClick={() => setOpen(true)}
@@ -64,8 +77,12 @@ export function SiteHeader({
             </span>
             <span className="sr-only">Ouvrir le menu</span>
           </button>
+          </div>
         </div>
       </header>
+
+      {/* Noël : bonnet sur la pastille, hors du mode « différence » pour garder le rouge */}
+      <ChristmasHat scrolled={scrolled} />
 
       {/* Les tips restent en haut de la page : ils défilent avec elle, sans suivre l'en-tête */}
       <div className="site-header pointer-events-none absolute inset-x-0 top-0 z-40">

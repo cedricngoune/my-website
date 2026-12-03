@@ -39,7 +39,7 @@ export function DecodeTitle({ lines, className = "" }: { lines: readonly string[
     letters.forEach((el) => (glyphOf(el).textContent = ""));
     title.classList.remove("decode-pending");
 
-    const startedAt = performance.now();
+    let startedAt = performance.now();
     let lastSwap = 0;
     let frame = 0;
     const tick = (now: number) => {
@@ -60,9 +60,17 @@ export function DecodeTitle({ lines, className = "" }: { lines: readonly string[
       });
       if (!done) frame = requestAnimationFrame(tick);
     };
-    frame = requestAnimationFrame(tick);
+    /* Pendant l'écran de chargement, le décodage attend que le rideau remonte */
+    const start = () => {
+      startedAt = performance.now();
+      frame = requestAnimationFrame(tick);
+    };
+    const waitsForLoader = document.documentElement.dataset.loading === "active";
+    if (waitsForLoader) window.addEventListener("loader-done", start, { once: true });
+    else start();
 
     return () => {
+      window.removeEventListener("loader-done", start);
       cancelAnimationFrame(frame);
       letters.forEach(settle);
     };

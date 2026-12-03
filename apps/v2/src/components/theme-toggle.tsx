@@ -61,7 +61,7 @@ export function ThemeToggle() {
       aria-label={label}
       title={label}
       aria-pressed={theme === "dark"}
-      className="grid h-[46px] w-[46px] place-items-center rounded-full border border-border bg-surface text-foreground transition-transform duration-150 active:scale-90"
+      className="grid h-11.5 w-11.5 place-items-center rounded-full border border-border bg-surface text-foreground transition-transform duration-150 active:scale-90"
     >
       <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
         <defs>

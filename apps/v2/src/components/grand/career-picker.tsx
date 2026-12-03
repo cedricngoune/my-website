@@ -6,7 +6,6 @@ import { useState } from "react";
 export type CareerMission = {
   company: string;
   initials: string;
-  /** Chemin public du logo (ex. /logos/hermes.svg), absent si le fichier n'existe pas */
   logoSrc?: string;
   period: string;
   role: string;
@@ -14,10 +13,6 @@ export type CareerMission = {
   stack: string[];
 };
 
-/**
- * « Où j'ai bossé » : les entreprises en grand, séparées par un trait, la période au bout.
- * Un clic affiche la mission dans la carte noire avec le logo.
- */
 export function CareerPicker({ missions }: { missions: CareerMission[] }) {
   const [selected, setSelected] = useState(0);
   const mission = missions[selected] ?? missions[0];
@@ -41,7 +36,9 @@ export function CareerPicker({ missions }: { missions: CareerMission[] }) {
               <span className="min-w-0 text-[clamp(26px,4.4vw,64px)] font-medium uppercase leading-none tracking-[-0.03em]">
                 {item.company}
               </span>
-              <span className="shrink-0 text-right text-sm text-ink-muted sm:text-base">{item.period}</span>
+              <span className="shrink-0 text-right text-sm text-ink-muted sm:text-base">
+                {item.period}
+              </span>
             </button>
           );
         })}
@@ -63,15 +60,24 @@ export function CareerPicker({ missions }: { missions: CareerMission[] }) {
               className="h-20 w-auto max-w-[85%] self-start object-contain object-left brightness-0 invert"
             />
           ) : (
-            <span className="text-8xl font-medium leading-none tracking-[-0.05em]">{mission.initials}</span>
+            <span className="text-8xl font-medium leading-none tracking-tighter">
+              {mission.initials}
+            </span>
           )}
         </div>
         <div className="flex min-w-0 flex-[2_1_420px] flex-col justify-center gap-4.5">
-          <h3 className="text-[32px] font-medium leading-tight">{mission.company}</h3>
-          <p className="text-[19px] leading-relaxed text-ink-muted">{mission.summary}</p>
+          <h3 className="text-[32px] font-medium leading-tight">
+            {mission.company}
+          </h3>
+          <p className="text-[19px] leading-relaxed text-ink-muted">
+            {mission.summary}
+          </p>
           <ul className="flex flex-wrap gap-2" aria-label="Technos utilisées">
             {mission.stack.map((tech) => (
-              <li key={tech} className="rounded-full border border-ink-soft px-3.5 py-1.5 text-sm">
+              <li
+                key={tech}
+                className="rounded-full border border-ink-soft px-3.5 py-1.5 text-sm"
+              >
                 {tech}
               </li>
             ))}

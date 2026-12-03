@@ -33,15 +33,15 @@ export function Header() {
 
 export function Hero() {
   return (
-    <section id="accueil" className={`${container} flex min-h-svh flex-col justify-end gap-10 pb-20 pt-36 md:pb-28`}>
+    <section id="accueil" className={`${container} relative flex min-h-svh flex-col justify-end gap-10 pb-20 pt-36 md:justify-center md:pb-36 md:pt-28`}>
       <DecodeTitle
         lines={site.heroTitle}
-        className="flex flex-col font-avenir text-[clamp(40px,9.6vw,148px)] font-bold uppercase leading-[0.92] tracking-[-0.03em]"
+        className="flex flex-col font-avenir md:px-[5vw] text-[clamp(40px,9.6vw,148px)] font-bold uppercase leading-[0.92] tracking-[-0.03em]"
       />
       <p className="load-fade self-end [--load-delay:1.3s] text-[clamp(22px,2.2vw,30px)] font-medium leading-snug tracking-[-0.01em]">
         {site.heroTagline.start} <HandUnderline delay={1.8}>{site.heroTagline.emphasis}</HandUnderline>
       </p>
-      <div className="load-fade flex justify-end [--load-delay:1.6s]">
+      <div className="load-fade flex justify-end [--load-delay:1.6s] md:absolute md:bottom-8 md:right-12">
         <ScrollBadge href="#projets" />
       </div>
     </section>
@@ -78,14 +78,14 @@ export function About() {
       <GhostWord>À propos</GhostWord>
       <div className={`${container} relative flex flex-col gap-14`}>
         <Eyebrow>À propos</Eyebrow>
-        <div className="grid items-center gap-12 md:grid-cols-[minmax(0,1fr)_320px]">
+        <div className="grid items-center gap-12 font-avenir md:grid-cols-[minmax(0,1fr)_320px]">
           <div className="flex flex-col gap-8">
             <h2 className="sd-rise text-[clamp(48px,8vw,120px)] font-medium uppercase leading-[0.92] tracking-[-0.035em]">
               {greeting[0]}
               <br />
               {greeting[1]}
             </h2>
-            <p className="sd-rise max-w-[620px] text-[22px] leading-relaxed">
+            <p className="sd-rise max-w-155 text-[22px] leading-relaxed">
               {text.start} <HandCircle padX={12} padY={18}>{text.emphasis}</HandCircle> {text.end}
             </p>
           </div>
@@ -95,20 +95,20 @@ export function About() {
               alt={`Portrait de ${site.fullname}`}
               width={320}
               height={400}
-              className="photo-faded aspect-[4/5] w-full object-cover object-[50%_30%] grayscale"
+              className="photo-faded aspect-4/5 w-full object-cover object-[50%_30%] grayscale"
             />
           </div>
         </div>
 
-        <div className="sd-rise mt-6 flex flex-wrap items-end justify-between gap-x-12 gap-y-4">
+        <div className="sd-rise mt-6 flex flex-wrap items-end justify-between gap-x-12 gap-y-4 font-avenir">
           <h3 className="text-[clamp(32px,3.6vw,52px)] font-medium uppercase leading-none tracking-[-0.03em]">
             {servicesTitle[0]}
             <br />
             {servicesTitle[1]}
           </h3>
-          <p className="max-w-[420px] text-lg leading-relaxed text-ink-muted">{servicesIntro}</p>
+          <p className="max-w-105 text-lg leading-relaxed text-ink-muted">{servicesIntro}</p>
         </div>
-        <ul className="relative -mt-4">
+        <ul className="relative -mt-4 font-avenir">
           <span aria-hidden="true" className="sd-rule absolute inset-x-0 top-0 h-px bg-ink" />
           {site.services.map((service) => (
             <li
@@ -203,8 +203,8 @@ export function Contact() {
           </span>
         </h2>
         <div className="sd-rise flex w-full items-start justify-end gap-6">
-          <HandArrow className="mt-2 hidden h-[70px] w-[150px] shrink-0 md:block" />
-          <div className="w-full max-w-[640px] border-t border-ink">
+          <HandArrow className="mt-2 hidden h-17.5 w-37.5 shrink-0 md:block" />
+          <div className="w-full max-w-160 border-t border-ink">
             {rows.map((row) => (
               <div key={row.label} className="grid grid-cols-[1fr_auto] items-center gap-4 border-b border-rule py-4 sm:grid-cols-[110px_1fr_auto]">
                 <span className="text-xs uppercase tracking-[0.12em] text-ink-muted">{row.label}</span>

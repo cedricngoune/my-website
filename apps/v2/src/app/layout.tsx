@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Geist, Nunito_Sans } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { site } from "@portfolio/content";
+import { Snowfall } from "@/src/components/noel/snowfall";
+import { PageLoader, loaderInitScript } from "@/src/components/grand/page-loader";
 import "./globals.css";
 
 /** Une seule police pour tout le site, en graisse moyenne pour les titres */
@@ -42,9 +44,21 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="fr" data-theme="light" className={`${geist.variable} ${nunito.variable}`}>
+    <html lang="fr" data-theme="light" className={`${geist.variable} ${nunito.variable}`} suppressHydrationWarning>
+      <head>
+        {/* Reprend le thème choisi avec le bouton lune/soleil avant l'affichage */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{if(localStorage.getItem("theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}`,
+          }}
+        />
+        {/* Écran de chargement : décidé avant l'affichage pour éviter un flash */}
+        <script dangerouslySetInnerHTML={{ __html: loaderInitScript }} />
+      </head>
       <body className="bg-sand font-sans text-ink antialiased">
+        <PageLoader />
         {children}
+        <Snowfall />
         <Analytics />
       </body>
     </html>

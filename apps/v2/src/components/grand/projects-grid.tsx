@@ -21,14 +21,14 @@ export function ProjectsGrid({ works }: { works: Work[] }) {
             <ProjectPreview name={work.name} url={work.url} />
           </div>
           <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-            <h3 className="text-[clamp(24px,2.6vw,36px)] font-medium uppercase leading-tight tracking-[-0.02em]">
+            <h3 className="font-avenir text-[clamp(24px,2.6vw,36px)] font-medium uppercase leading-tight tracking-[-0.02em]">
               {work.name}
             </h3>
             <p className="text-xs uppercase tracking-[0.12em] text-ink-muted">
               {work.category} · {work.status}
             </p>
           </div>
-          <p className="max-w-[520px] text-[17px] leading-relaxed text-ink-muted">{work.description}</p>
+          <p className="max-w-[520px] font-avenir text-[17px] leading-relaxed text-ink-muted">{work.description}</p>
         </article>
       ))}
     </div>

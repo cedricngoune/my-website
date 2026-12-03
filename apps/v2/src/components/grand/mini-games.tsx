@@ -1,9 +1,11 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import type { Lang } from "@portfolio/content/src/labels";
+import { gamesEn } from "@/src/components/grand/mini-games-en";
 import { GiftReward } from "@/src/components/noel/gift-reward";
 
-type Round = {
+export type Round = {
   /** Jeu du bug : nom du fichier et indice affichés au-dessus du code */
   file?: string;
   hint?: string;
@@ -13,7 +15,7 @@ type Round = {
   explain: string;
 };
 
-type Game = {
+export type Game = {
   label: string;
   kind: "code" | "choice";
   title: [string, string];
@@ -27,7 +29,7 @@ type Game = {
   ends: [string, string, string, string];
 };
 
-const games: Game[] = [
+const gamesFr: Game[] = [
   {
     label: "Trouvez le bug",
     kind: "code",
@@ -402,7 +404,29 @@ const nextLinkClass =
  * « Petite pause » : trois mini-jeux au choix (onglets), trois manches chacun.
  * La bonne réponse se fait entourer à la main, et le score final renvoie vers le contact.
  */
-export function MiniGames() {
+/** Petits textes de l'interface des jeux */
+const ui = {
+  fr: {
+    choose: "Choisir un jeu",
+    round: "Manche",
+    nextGame: "Jeu suivant :",
+    restart: "Rejouer depuis le début",
+    talk: "On en parle ↗",
+    seeScore: "Voir mon score",
+  },
+  en: {
+    choose: "Choose a game",
+    round: "Round",
+    nextGame: "Next game:",
+    restart: "Play again from the start",
+    talk: "Let’s talk ↗",
+    seeScore: "See my score",
+  },
+};
+
+export function MiniGames({ lang = "fr" }: { lang?: Lang }) {
+  const games = lang === "en" ? gamesEn : gamesFr;
+  const t = ui[lang];
   const [gameIndex, setGameIndex] = useState(0);
   const [round, setRound] = useState(0);
   const [picked, setPicked] = useState<number | null>(null);
@@ -413,7 +437,7 @@ export function MiniGames() {
   const [rounds, setRounds] = useState<Round[]>(() =>
     games[0].rounds.slice(0, ROUNDS_PER_GAME),
   );
-  useEffect(() => setRounds(pickRounds(games[0])), []);
+  useEffect(() => setRounds(pickRounds(games[0])), [games]);
 
   const game = games[gameIndex];
   const current = rounds[round];
@@ -452,7 +476,7 @@ export function MiniGames() {
     <div className="flex flex-col gap-10 font-avenir">
       <div
         role="tablist"
-        aria-label="Choisir un jeu"
+        aria-label={t.choose}
         className="sd-rise flex flex-wrap gap-2"
       >
         {games.map((item, index) => {
@@ -496,7 +520,7 @@ export function MiniGames() {
             className="text-[13px] uppercase tracking-[0.08em] text-ink-muted"
             aria-live="polite"
           >
-            Manche {Math.min(round + 1, rounds.length)} / {rounds.length} ·
+            {t.round} {Math.min(round + 1, rounds.length)} / {rounds.length} ·
             Score {score}
           </p>
         </div>
@@ -512,7 +536,7 @@ export function MiniGames() {
             <p className="max-w-[520px] text-xl leading-normal">
               {game.ends[score]}
             </p>
-            {score === rounds.length && <GiftReward key={gameIndex} />}
+            {score === rounds.length && <GiftReward key={gameIndex} lang={lang} />}
             <div className="flex flex-wrap items-center gap-7">
               <button
                 type="button"
@@ -520,12 +544,12 @@ export function MiniGames() {
                 onClick={() => startGame(hasNextGame ? gameIndex + 1 : 0)}
               >
                 {hasNextGame
-                  ? `Jeu suivant : ${games[gameIndex + 1].label}`
-                  : "Rejouer depuis le début"}
+                  ? `${t.nextGame} ${games[gameIndex + 1].label}`
+                  : t.restart}
                 <Arrow />
               </button>
               <a href="#contact" className={nextLinkClass}>
-                On en parle ↗
+                {t.talk}
               </a>
             </div>
           </div>
@@ -595,7 +619,7 @@ export function MiniGames() {
                   {current.explain}
                 </p>
                 <button type="button" className={nextLinkClass} onClick={next}>
-                  {isLastRound ? "Voir mon score" : game.next}
+                  {isLastRound ? t.seeScore : game.next}
                   <Arrow />
                 </button>
               </div>

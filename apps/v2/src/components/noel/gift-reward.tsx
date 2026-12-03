@@ -1,8 +1,10 @@
 "use client";
 
+import { labels, type Lang } from "@portfolio/content/src/labels";
 import { useChristmasSeason } from "@/src/components/noel/season";
 
-export function GiftReward() {
+export function GiftReward({ lang = "fr" }: { lang?: Lang }) {
+  const t = labels[lang].gift;
   const season = useChristmasSeason();
   if (!season) return null;
 
@@ -35,7 +37,7 @@ export function GiftReward() {
       </svg>
       <div className="flex flex-col gap-1.5">
         <p className="relative self-start text-[clamp(22px,2.6vw,30px)] font-black uppercase leading-none tracking-[-0.01em]">
-          Un cadeau pour toi
+          {t.title}
           <svg
             viewBox="0 0 200 14"
             preserveAspectRatio="none"
@@ -49,7 +51,7 @@ export function GiftReward() {
           </svg>
         </p>
         <p className="max-w-[34ch] text-[15px] text-ink-muted">
-          Joyeux Noël !.
+          {t.text}
         </p>
       </div>
     </div>

@@ -32,7 +32,13 @@ function playSwitchSound(goingDark: boolean) {
   } catch {}
 }
 
-export function ThemeToggle() {
+export function ThemeToggle({
+  toDarkLabel = "Passer en mode sombre",
+  toLightLabel = "Passer en mode clair",
+}: {
+  toDarkLabel?: string;
+  toLightLabel?: string;
+} = {}) {
   const [theme, setTheme] = useState<Theme>("light");
 
   useEffect(() => {
@@ -52,7 +58,7 @@ export function ThemeToggle() {
   }
 
   const label =
-    theme === "dark" ? "Passer en mode clair" : "Passer en mode sombre";
+    theme === "dark" ? toLightLabel : toDarkLabel;
 
   return (
     <button

@@ -1,13 +1,21 @@
 /** Badge rond « Défiler » qui tourne lentement, avec une flèche au centre. */
-export function ScrollBadge({ href }: { href: string }) {
+export function ScrollBadge({
+  href,
+  text = "DÉFILER · DÉFILER · DÉFILER ·",
+  label = "Défiler vers la suite",
+}: {
+  href: string;
+  text?: string;
+  label?: string;
+}) {
   return (
-    <a href={href} aria-label="Défiler vers la suite" className="relative block size-28 shrink-0 text-ink">
+    <a href={href} aria-label={label} className="relative block size-28 shrink-0 text-ink">
       <svg aria-hidden="true" viewBox="0 0 112 112" className="badge-spin size-28">
         <defs>
           <path id="scroll-badge-path" d="M56 56m-42 0a42 42 0 1 1 84 0a42 42 0 1 1-84 0" />
         </defs>
         <text fontSize="10.5" letterSpacing="3" fill="currentColor">
-          <textPath href="#scroll-badge-path">DÉFILER · DÉFILER · DÉFILER ·</textPath>
+          <textPath href="#scroll-badge-path">{text}</textPath>
         </text>
       </svg>
       <svg

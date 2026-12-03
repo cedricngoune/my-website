@@ -5,13 +5,13 @@ const versions: { id: SiteVersion; label: string }[] = [
   { id: "v2", label: "V2" },
 ];
 
-export function VersionSwitch({ current }: { current: SiteVersion }) {
+export function VersionSwitch({ current, label = "Version du site" }: { current: SiteVersion; label?: string }) {
   return (
     <nav
-      aria-label="Version du site"
+      aria-label={label}
       className="flex items-center gap-3 text-sm"
     >
-      <span className="text-foreground-muted">Version du site</span>
+      <span className="text-foreground-muted">{label}</span>
       <div className="flex rounded-full border border-border bg-surface p-1">
         {versions.map((version) =>
           version.id === current ? (

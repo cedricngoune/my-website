@@ -1,16 +1,18 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { labels, type Lang } from "@portfolio/content/src/labels";
 import { CnBadge } from "@/src/components/grand/cn-badge";
 import { HeaderTips } from "@/src/components/grand/header-tips";
+import { LangSwitch } from "@/src/components/grand/lang-switch";
 import { ChristmasHat } from "@/src/components/noel/christmas-hat";
 import { ThemeToggle } from "@/src/components/theme-toggle";
 
-const navLinks = [
-  { href: "#projets", label: "Projets" },
-  { href: "#a-propos", label: "À propos" },
-  { href: "#parcours", label: "Parcours" },
-  { href: "#contact", label: "Contact" },
+const navLinks = (lang: Lang) => [
+  { href: "#projets", label: labels[lang].nav.projects },
+  { href: "#a-propos", label: labels[lang].nav.about },
+  { href: "#parcours", label: labels[lang].nav.career },
+  { href: "#contact", label: labels[lang].nav.contact },
 ];
 
 /**
@@ -21,11 +23,14 @@ export function SiteHeader({
   firstname,
   lastname,
   tips,
+  lang = "fr",
 }: {
   firstname: string;
   lastname: string;
   tips: readonly string[];
+  lang?: Lang;
 }) {
+  const t = labels[lang];
   const [open, setOpen] = useState(false);
   /* Au défilement, la pastille rétrécit et le nom se fond dans le CN */
   const [scrolled, setScrolled] = useState(false);
@@ -54,7 +59,7 @@ export function SiteHeader({
       <header className={`site-header fixed inset-x-0 top-0 z-40${scrolled ? " is-scrolled" : ""}`}>
         <div className="mx-auto flex w-full max-w-[1440px] items-start justify-between gap-6 px-6 py-6 md:px-12">
           <div className="flex min-w-0 flex-col">
-            <a href="#accueil" className="flex items-center gap-3" aria-label={`${firstname} ${lastname}, retour en haut`}>
+            <a href="#accueil" className="flex items-center gap-3" aria-label={`${firstname} ${lastname}, ${t.backToTop}`}>
               <CnBadge className="header-badge size-10 shrink-0 md:size-11" />
               <span className="header-name font-avenir text-[19px] font-black uppercase leading-[0.95] tracking-[-0.01em] md:text-[22px]">
                 {firstname} {lastname}
@@ -62,7 +67,8 @@ export function SiteHeader({
             </a>
           </div>
           <div className="flex shrink-0 items-center gap-4 md:gap-5">
-          <ThemeToggle />
+          <LangSwitch lang={lang} />
+          <ThemeToggle toDarkLabel={t.themeToDark} toLightLabel={t.themeToLight} />
           <button
             type="button"
             onClick={() => setOpen(true)}
@@ -70,12 +76,12 @@ export function SiteHeader({
             aria-controls="menu-plein-ecran"
             className="group flex shrink-0 items-center gap-3 py-2 text-[12px] uppercase tracking-[0.12em] md:text-[13px]"
           >
-            <span className="hidden sm:inline">Menu</span>
+            <span className="hidden sm:inline">{t.menu}</span>
             <span aria-hidden="true" className="flex w-8 flex-col gap-[7px]">
               <span className="h-0.5 w-full bg-current transition-transform group-hover:-translate-x-1" />
               <span className="h-0.5 w-full bg-current transition-transform group-hover:translate-x-1" />
             </span>
-            <span className="sr-only">Ouvrir le menu</span>
+            <span className="sr-only">{t.openMenu}</span>
           </button>
           </div>
         </div>
@@ -95,7 +101,7 @@ export function SiteHeader({
         id="menu-plein-ecran"
         role="dialog"
         aria-modal="true"
-        aria-label="Menu"
+        aria-label={t.menu}
         hidden={!open}
         className="burger-menu fixed inset-0 z-50 flex flex-col bg-ink text-sand"
       >
@@ -112,16 +118,16 @@ export function SiteHeader({
             className="flex items-center gap-3 py-2 text-[12px] uppercase tracking-[0.12em] md:text-[13px]"
             autoFocus
           >
-            <span className="hidden sm:inline">Fermer</span>
+            <span className="hidden sm:inline">{t.close}</span>
             <span aria-hidden="true" className="relative block size-8">
               <span className="absolute left-0 top-1/2 h-0.5 w-full rotate-45 bg-current" />
               <span className="absolute left-0 top-1/2 h-0.5 w-full -rotate-45 bg-current" />
             </span>
           </button>
         </div>
-        <nav aria-label="Navigation principale" className="mx-auto flex w-full max-w-[1440px] flex-1 flex-col justify-center px-6 md:px-12">
+        <nav aria-label={t.mainNav} className="mx-auto flex w-full max-w-[1440px] flex-1 flex-col justify-center px-6 md:px-12">
           <ul className="flex flex-col gap-2 md:gap-4">
-            {navLinks.map((link, i) => (
+            {navLinks(lang).map((link, i) => (
               <li key={link.href} className="burger-item" style={{ ["--i" as string]: i }}>
                 <a
                   href={link.href}

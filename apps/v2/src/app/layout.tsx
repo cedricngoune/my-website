@@ -4,6 +4,7 @@ import { Analytics } from "@vercel/analytics/next";
 import { site } from "@portfolio/content";
 import { Snowfall } from "@/src/components/noel/snowfall";
 import { PageLoader, loaderInitScript } from "@/src/components/grand/page-loader";
+import { langInitScript } from "@/src/components/grand/lang-init";
 import "./globals.css";
 
 /** Une seule police pour tout le site, en graisse moyenne pour les titres */
@@ -35,7 +36,7 @@ export const metadata: Metadata = {
     title: `${site.fullname} — ${site.job}`,
     description,
   },
-  alternates: { canonical: "/" },
+  alternates: { canonical: "/", languages: { fr: "/", en: "/en" } },
 };
 
 export default function RootLayout({
@@ -54,6 +55,8 @@ export default function RootLayout({
         />
         {/* Écran de chargement : décidé avant l'affichage pour éviter un flash */}
         <script dangerouslySetInnerHTML={{ __html: loaderInitScript }} />
+        {/* Langue de la page (fr ou en) et retour vers /en si le visiteur l'a choisie */}
+        <script dangerouslySetInnerHTML={{ __html: langInitScript }} />
       </head>
       <body className="bg-sand font-sans text-ink antialiased">
         <PageLoader />

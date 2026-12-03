@@ -2,19 +2,29 @@
  * Grand aperçu d'un projet : le site lui-même, affiché en miniature.
  * Au survol, l'aperçu zoome légèrement.
  */
-export function ProjectPreview({ name, url }: { name: string; url: string }) {
+export function ProjectPreview({
+  name,
+  url,
+  linkLabel = `Voir le projet ${name} (nouvel onglet)`,
+  previewTitle = `Aperçu du site ${name}`,
+}: {
+  name: string;
+  url: string;
+  linkLabel?: string;
+  previewTitle?: string;
+}) {
   return (
     <a
       href={url}
       target="_blank"
       rel="noopener"
-      aria-label={`Voir le projet ${name} (nouvel onglet)`}
+      aria-label={linkLabel}
       className="group relative block aspect-16/10 overflow-hidden rounded-2xl bg-sand-dark"
     >
       {/* Le site est rendu à 200 % puis réduit de moitié : on voit la page comme sur un écran d'ordinateur */}
       <iframe
         src={url}
-        title={`Aperçu du site ${name}`}
+        title={previewTitle}
         loading="lazy"
         tabIndex={-1}
         aria-hidden="true"

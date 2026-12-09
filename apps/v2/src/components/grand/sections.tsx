@@ -20,7 +20,7 @@ import { ProjectsGrid, type Work } from "@/src/components/grand/projects-grid";
 import { ScrollBadge } from "@/src/components/grand/scroll-badge";
 import { ServiceIcon } from "@/src/components/grand/service-icon";
 import { SiteHeader } from "@/src/components/grand/site-header";
-import { Eyebrow, container, splitTitle } from "@/src/components/grand/ui";
+import { container, splitTitle } from "@/src/components/grand/ui";
 
 /** Chaque section reçoit la langue de la page (français par défaut, anglais sous /en) */
 type SectionProps = { lang?: Lang };
@@ -92,10 +92,12 @@ export function Projects({ lang = "fr" }: SectionProps = {}) {
   const works: Work[] = site.clientWorks.map((work) => ({ ...work }));
 
   return (
-    <section id="projets" className={sectionSpacing}>
+    <section id="projets" className="relative pb-40 pt-24 md:pb-56 md:pt-36">
       <GhostWord>{t.nav.projects}</GhostWord>
       <div className={`${container} relative flex flex-col gap-12`}>
-        <Eyebrow>{t.nav.projects}</Eyebrow>
+        <h2 className="font-wise sd-rise text-[clamp(44px,6.6vw,96px)] font-extrabold uppercase leading-[0.95] tracking-[-0.03em]">
+          {t.projectsTitle}
+        </h2>
         <ProjectsGrid works={works} lang={lang} />
       </div>
     </section>
@@ -111,7 +113,6 @@ export function About({ lang = "fr" }: SectionProps = {}) {
     <section id="a-propos" className={sectionSpacing}>
       <GhostWord>{t.nav.about}</GhostWord>
       <div className={`${container} relative flex flex-col gap-14`}>
-        <Eyebrow>{t.nav.about}</Eyebrow>
         <div className="grid items-center gap-12 font-avenir md:grid-cols-[minmax(0,760px)_320px] md:gap-16">
           <div className="flex flex-col gap-8">
             <h2 className="sd-rise text-[clamp(48px,8vw,120px)] font-medium uppercase leading-[0.92] tracking-[-0.035em]">
@@ -202,7 +203,6 @@ export function Career({ lang = "fr" }: SectionProps = {}) {
     <section id="parcours" className={sectionSpacing}>
       <GhostWord>{t.nav.career}</GhostWord>
       <div className={`${container} relative flex flex-col gap-14`}>
-        <Eyebrow>{t.nav.career}</Eyebrow>
         <h2 className="sd-rise text-[clamp(44px,6.6vw,96px)] font-medium uppercase leading-[0.95] tracking-[-0.03em]">
           {t.careerTitle}
         </h2>
@@ -261,7 +261,6 @@ export function Contact({ lang = "fr" }: SectionProps = {}) {
     <section id="contact" className={sectionSpacing}>
       <GhostWord>{t.nav.contact}</GhostWord>
       <div className={`${container} relative flex flex-col gap-12`}>
-        <Eyebrow>{t.nav.contact}</Eyebrow>
         <h2 className={`${splitTitle} sd-rise`}>
           <span>{t.contactTitle[0]}</span>
           <span className="self-end">
@@ -305,7 +304,6 @@ export function Games({ lang = "fr" }: SectionProps = {}) {
       className="pb-20 pt-24 md:pt-32"
     >
       <div className={`${container} flex flex-col gap-10`}>
-        <Eyebrow>{t.games}</Eyebrow>
         <MiniGames lang={lang} />
       </div>
     </section>

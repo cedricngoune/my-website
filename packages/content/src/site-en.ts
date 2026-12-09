@@ -8,7 +8,8 @@ const projectsEn = [
   {
     period: "Since Sept. 2024",
     role: "Full-stack developer, permanent",
-    summary: "Building new features: administration, configuration, order management and payment.",
+    summary:
+      "Building new features: administration, configuration, order management and payment.",
   },
   {
     period: "May – Sept. 2024",
@@ -34,7 +35,10 @@ export const siteEn: typeof site = {
   ...site,
   job: "Full-stack developer",
   intro: "Hey, I’m Cédric",
-  projects: site.projects.map((project, index) => ({ ...project, ...projectsEn[index] })),
+  projects: site.projects.map((project, index) => ({
+    ...project,
+    ...projectsEn[index],
+  })),
 
   heroTitle: ["Digital web", "developer"],
   tips: [
@@ -61,14 +65,34 @@ export const siteEn: typeof site = {
       end: "serves the people who use it.",
     },
     servicesTitle: ["The services", "I offer"],
-    servicesIntro: "From the first mockup to small tweaks years later, I take care of your website from A to Z.",
+    servicesIntro: "",
   },
   services: [
-    { id: "creation", title: "Website creation", text: "A showcase site or an online shop, from mockup to launch." },
-    { id: "refonte", title: "Redesign", text: "An outdated site brought up to date, faster and easy to read on mobile." },
-    { id: "maintenance", title: "Maintenance", text: "Updates, backups and small changes as you go." },
-    { id: "bugs", title: "Bug fixing", text: "A form that no longer sends, a broken page: I find it and fix it." },
-    { id: "fonctionnalites", title: "New features", text: "Booking, payments, customer area: your site grows with you." },
+    {
+      id: "creation",
+      title: "Website creation",
+      text: "A showcase site or an online shop, from mockup to launch.",
+    },
+    {
+      id: "refonte",
+      title: "Redesign",
+      text: "An outdated site brought up to date, faster and easy to read on mobile.",
+    },
+    {
+      id: "maintenance",
+      title: "Maintenance",
+      text: "Updates, backups and small changes as you go.",
+    },
+    {
+      id: "bugs",
+      title: "Bug fixing",
+      text: "A form that no longer sends, a broken page: I find it and fix it.",
+    },
+    {
+      id: "fonctionnalites",
+      title: "New features",
+      text: "Booking, payments, customer area: your site grows with you.",
+    },
   ],
 
   clientWorks: [
@@ -83,7 +107,8 @@ export const siteEn: typeof site = {
       ...site.clientWorks[1],
       category: "Pharmacy",
       status: "Client",
-      description: "The showcase website of a neighbourhood pharmacy: practical information, services and contact.",
+      description:
+        "The showcase website of a neighbourhood pharmacy: practical information, services and contact.",
     },
     {
       ...site.clientWorks[2],

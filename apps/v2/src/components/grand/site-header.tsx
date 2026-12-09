@@ -92,7 +92,7 @@ export function SiteHeader({
 
       {/* Les tips restent en haut de la page : ils défilent avec elle, sans suivre l'en-tête */}
       <div className="site-header pointer-events-none absolute inset-x-0 top-0 z-40">
-        <div className="w-full px-6 pt-[72px] md:pt-[76px]">
+        <div className="w-full px-6 pt-[62px] md:pt-[64px]">
           <HeaderTips tips={tips} />
         </div>
       </div>
@@ -132,7 +132,7 @@ export function SiteHeader({
                 <a
                   href={link.href}
                   onClick={() => setOpen(false)}
-                  className="group flex items-baseline gap-4 font-avenir text-[clamp(44px,11vw,140px)] font-bold uppercase leading-[0.95] tracking-[-0.03em] transition-opacity hover:opacity-60"
+                  className="group flex items-baseline gap-4 font-avenir text-[clamp(32px,8vw,104px)] font-bold uppercase leading-[0.95] tracking-[-0.03em] transition-opacity hover:opacity-60"
                 >
                   <span className="font-mono text-[12px] font-normal tracking-[0.1em] opacity-50 md:text-[14px]">
                     0{i + 1}

@@ -39,6 +39,7 @@ export function CustomCursor() {
     const onOver = (event: MouseEvent) => {
       const target = event.target as Element | null;
       root.dataset.cursorHover = target?.closest(CLICKABLE) ? "true" : "false";
+      root.dataset.cursorArrow = target?.closest("[data-cursor-arrow]") ? "true" : "false";
     };
 
     const onLeave = () => {
@@ -67,8 +68,13 @@ export function CustomCursor() {
   }, []);
 
   return (
-    <div ref={rootRef} aria-hidden="true" data-cursor-visible="false" data-cursor-hover="false">
-      <div ref={ringRef} className="cursor-ring" />
+    <div ref={rootRef} aria-hidden="true" data-cursor-visible="false" data-cursor-hover="false" data-cursor-arrow="false">
+      <div ref={ringRef} className="cursor-ring">
+        {/* Flèche ↗ affichée dans le cercle au survol des cartes projets */}
+        <svg className="cursor-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="square">
+          <path d="M7 17 17 7M9 7h8v8" />
+        </svg>
+      </div>
       <div ref={dotRef} className="cursor-dot" />
     </div>
   );

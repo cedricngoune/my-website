@@ -1,7 +1,8 @@
 /**
  * Grand aperçu d'un projet : le site lui-même, affiché en miniature.
- * Au survol, l'aperçu zoome légèrement.
+ * Au survol, l'aperçu zoome légèrement et le cercle du curseur affiche une flèche ↗ (voir custom-cursor.tsx).
  */
+
 export function ProjectPreview({
   name,
   url,
@@ -19,7 +20,8 @@ export function ProjectPreview({
       target="_blank"
       rel="noopener"
       aria-label={linkLabel}
-      className="group relative block aspect-16/10 overflow-hidden rounded-2xl bg-sand-dark"
+      data-cursor-arrow
+      className="group relative block aspect-4/3 overflow-hidden rounded-2xl bg-sand-dark"
     >
       {/* Le site est rendu à 200 % puis réduit de moitié : on voit la page comme sur un écran d'ordinateur */}
       <iframe

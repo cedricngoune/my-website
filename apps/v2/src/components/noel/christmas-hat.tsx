@@ -15,7 +15,7 @@ export function ChristmasHat({ scrolled = false }: { scrolled?: boolean }) {
       aria-hidden="true"
       className="pointer-events-none fixed inset-x-0 top-0 z-40"
     >
-      <div className="mx-auto w-full max-w-360 px-6 py-6 md:px-12">
+      <div className="w-full px-6 py-6">
         <div className={`header-badge relative size-10 md:size-11${scrolled ? " is-scrolled" : ""}`}>
           <svg
             viewBox="0 0 46 38"

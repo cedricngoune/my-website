@@ -112,7 +112,7 @@ export function About({ lang = "fr" }: SectionProps = {}) {
       <GhostWord>{t.nav.about}</GhostWord>
       <div className={`${container} relative flex flex-col gap-14`}>
         <Eyebrow>{t.nav.about}</Eyebrow>
-        <div className="grid items-center gap-12 font-avenir md:grid-cols-[minmax(0,1fr)_320px]">
+        <div className="grid items-center gap-12 font-avenir md:grid-cols-[minmax(0,760px)_320px] md:gap-16">
           <div className="flex flex-col gap-8">
             <h2 className="sd-rise text-[clamp(48px,8vw,120px)] font-medium uppercase leading-[0.92] tracking-[-0.035em]">
               {greeting[0]}

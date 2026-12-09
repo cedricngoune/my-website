@@ -10,4 +10,4 @@ export function Eyebrow({ children }: { children: React.ReactNode }) {
 export const splitTitle =
   "flex flex-col text-[clamp(44px,10.4vw,150px)] font-medium uppercase leading-[0.92] tracking-[-0.035em]";
 
-export const container = "mx-auto w-full max-w-[1440px] px-6 md:px-12";
+export const container = "w-full px-6";

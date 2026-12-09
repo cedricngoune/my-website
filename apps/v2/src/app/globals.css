@@ -252,6 +252,36 @@ html.has-custom-cursor * {
   opacity: 0;
 }
 
+/* Sur une carte projet : le cercle reste transparent, un peu plus grand, avec une flèche ↗ au centre */
+.cursor-ring {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cursor-arrow {
+  width: 30px;
+  height: 30px;
+  color: var(--cursor);
+  opacity: 0;
+  transform: scale(0.4);
+  transition: opacity 200ms ease, transform 250ms ease;
+}
+
+[data-cursor-arrow="true"] .cursor-ring {
+  width: 96px;
+  height: 96px;
+  margin: -48px 0 0 -48px;
+  mix-blend-mode: normal;
+  background: transparent;
+  border-color: var(--cursor);
+}
+
+[data-cursor-arrow="true"] .cursor-arrow {
+  opacity: 1;
+  transform: scale(1);
+}
+
 /* ---------------------------------------------------------------------
    Bouton soleil / lune (theme-toggle.tsx)
    ------------------------------------------------------------------ */

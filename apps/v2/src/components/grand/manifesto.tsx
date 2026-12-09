@@ -9,10 +9,10 @@ export function Manifesto({ text }: { text: string }) {
   const lit = Math.round(progress * words.length);
 
   return (
-    <section aria-label="Ma façon de travailler" className="flex min-h-svh items-center justify-center px-6 py-30 md:px-12 md:py-40">
+    <section aria-label="Ma façon de travailler" className="flex min-h-svh items-center justify-center px-6 py-30 md:py-40">
       <p
         ref={ref}
-        className="max-w-[980px] text-center text-[clamp(28px,3.4vw,48px)] uppercase leading-[1.2] tracking-[-0.01em]"
+        className="max-w-245 text-center text-[clamp(28px,3.4vw,48px)] uppercase leading-[1.2] tracking-[-0.01em]"
       >
         <span className="sr-only">{text}</span>
         <span aria-hidden="true">

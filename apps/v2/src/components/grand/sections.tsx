@@ -6,7 +6,7 @@ import {
   CareerPicker,
   type CareerMission,
 } from "@/src/components/grand/career-picker";
-import { CopyButton, pill } from "@/src/components/grand/copy-button";
+import { pill } from "@/src/components/grand/copy-button";
 import { DecodeTitle } from "@/src/components/grand/decode-title";
 import {
   HandArrow,
@@ -223,12 +223,13 @@ export function Contact({ lang = "fr" }: SectionProps = {}) {
       label: t.email,
       value: site.email,
       action: (
-        <CopyButton
-          value={site.email}
-          label={t.copyEmail}
-          copyText={t.copy}
-          copiedText={t.copied}
-        />
+        <a
+          href={`mailto:${site.email}`}
+          className={pill}
+          aria-label={`${t.writeMeLabel} : ${site.email}`}
+        >
+          {t.writeMe}
+        </a>
       ),
     },
     {

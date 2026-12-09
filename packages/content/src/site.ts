@@ -12,7 +12,7 @@ export const site = {
   firstname: "Cédric",
   job: "Développeur full-stack",
   intro: "Hey, je suis Cédric",
-  email: "gabyngoune@yahoo.fr",
+  email: "ngouneced@gmail.com",
   phone: "07 62 19 60 04",
   location: "Le Vésinet (78), Île-de-France",
   availability: "",

@@ -170,7 +170,10 @@ export const site = {
     "Un site rapide, c'est un client qui reste.",
     "Commencer petit, livrer souvent.",
   ],
-  heroTagline: { start: "Je crée des sites web", emphasis: "qui vous ressemblent." },
+  heroTagline: {
+    start: "Je crée des sites web",
+    emphasis: "qui vous ressemblent.",
+  },
   manifesto:
     "J’aime créer des sites qui révèlent le potentiel de votre activité, tout en restant fidèles à ce dont vous avez vraiment besoin. J’écoute, je propose, puis je construis pour durer.",
   aboutIntro: {
@@ -183,17 +186,43 @@ export const site = {
       end: "ceux qui l’utilisent.",
     },
     servicesTitle: ["Les services", "que je propose"],
-    servicesIntro:
-      "De la première maquette aux petites retouches des années plus tard, je m’occupe de votre site de A à Z.",
+    servicesIntro: "",
   },
   services: [
-    { id: "creation", title: "Création de site", text: "Un site vitrine ou une boutique, de la maquette à la mise en ligne." },
-    { id: "refonte", title: "Refonte", text: "Un site daté remis au goût du jour, plus rapide et lisible sur mobile." },
-    { id: "maintenance", title: "Maintenance", text: "Mises à jour, sauvegardes et petites modifications au fil de l’eau." },
-    { id: "bugs", title: "Correction de bugs", text: "Un formulaire qui n’envoie plus, une page cassée : je trouve et je répare." },
-    { id: "fonctionnalites", title: "Nouvelles fonctionnalités", text: "Réservation, paiement, espace client : votre site grandit avec vous." },
+    {
+      id: "creation",
+      title: "Création de site",
+      text: "Un site vitrine ou une boutique, de la maquette à la mise en ligne.",
+    },
+    {
+      id: "refonte",
+      title: "Refonte",
+      text: "Un site daté remis au goût du jour, plus rapide et lisible sur mobile.",
+    },
+    {
+      id: "maintenance",
+      title: "Maintenance",
+      text: "Mises à jour, sauvegardes et petites modifications au fil de l’eau.",
+    },
+    {
+      id: "bugs",
+      title: "Correction de bugs",
+      text: "Un formulaire qui n’envoie plus, une page cassée : je trouve et je répare.",
+    },
+    {
+      id: "fonctionnalites",
+      title: "Nouvelles fonctionnalités",
+      text: "Réservation, paiement, espace client : votre site grandit avec vous.",
+    },
   ],
-  marqueeTechs: ["React", "Next.js", "Node.js", "NestJS", "Symfony", "TypeScript"],
+  marqueeTechs: [
+    "React",
+    "Next.js",
+    "Node.js",
+    "NestJS",
+    "Symfony",
+    "TypeScript",
+  ],
   typedPrefix: "Je crée",
   typedPhrases: [
     "des sites web qui vous ressemblent.",

@@ -15,12 +15,21 @@ export type Work = {
  * Les projets en grandes cartes sur deux colonnes, la seconde décalée vers le bas.
  * Chaque carte monte et grandit dans son cadre en arrivant à l'écran.
  */
-export function ProjectsGrid({ works, lang = "fr" }: { works: Work[]; lang?: Lang }) {
+export function ProjectsGrid({
+  works,
+  lang = "fr",
+}: {
+  works: Work[];
+  lang?: Lang;
+}) {
   const t = labels[lang];
   return (
     <div className="grid gap-x-6 gap-y-16 md:grid-cols-2 md:gap-y-20">
       {works.map((work, index) => (
-        <article key={work.url} className={`sd-rise flex flex-col gap-5 ${index % 2 === 1 ? "md:mt-48" : ""}`}>
+        <article
+          key={work.url}
+          className={`sd-rise flex flex-col gap-5 ${index % 2 === 1 ? "md:mt-48" : ""}`}
+        >
           <div className="sd-grow overflow-hidden rounded-[28px]">
             <ProjectPreview
               name={work.name}
@@ -30,10 +39,12 @@ export function ProjectsGrid({ works, lang = "fr" }: { works: Work[]; lang?: Lan
               previewTitle={t.previewOf(work.name)}
             />
           </div>
-          <h3 className="font-serif text-[clamp(34px,3.6vw,52px)] font-normal leading-[1.05] tracking-[-0.01em]">
+          <h3 className="font-serif text-2xl font-normal leading-[1.05] tracking-[-0.01em]">
             {work.name}
           </h3>
-          <p className="max-w-[520px] font-avenir text-[17px] leading-relaxed text-ink-muted">{work.description}</p>
+          <p className="max-w-[520px] font-avenir text-[17px] leading-relaxed text-ink-muted">
+            {work.description}
+          </p>
         </article>
       ))}
     </div>

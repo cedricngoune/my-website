@@ -738,3 +738,8 @@ html.has-custom-cursor * {
   .gift-ribbon,
   .gift-underline { animation: none; stroke-dashoffset: 0; }
 }
+
+/* Instrument Serif n'existe qu'en une graisse : un fin contour l'épaissit un peu */
+.font-serif {
+  -webkit-text-stroke: 0.022em currentColor;
+}

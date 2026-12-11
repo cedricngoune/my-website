@@ -281,6 +281,7 @@ export const site = {
       description:
         "La boutique en ligne d’une maison de parfums parisienne : remise en service après une panne, sécurisation du site et suivi des mises à jour.",
       url: "https://www.lesparfumsnesuz.com/",
+      image: "/projects/les-parfums-nesuz.webp",
     },
   ],
 

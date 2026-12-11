@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Inter_Tight, Nunito_Sans } from "next/font/google";
+import { Geist, Instrument_Serif, Inter_Tight, Nunito_Sans } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { site } from "@portfolio/content";
 import { Snowfall } from "@/src/components/noel/snowfall";
@@ -30,6 +30,14 @@ const interTight = Inter_Tight({
   display: "swap",
 });
 
+/** Serif élégante pour les noms des projets */
+const instrumentSerif = Instrument_Serif({
+  subsets: ["latin"],
+  weight: ["400"],
+  variable: "--font-instrument-serif",
+  display: "swap",
+});
+
 const description =
   "Développeur full-stack en Île-de-France : API solides, interfaces web modernes et sites pour agences, startups et artisans.";
 
@@ -53,7 +61,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="fr" data-theme="light" className={`${geist.variable} ${nunito.variable} ${interTight.variable}`} suppressHydrationWarning>
+    <html lang="fr" data-theme="light" className={`${geist.variable} ${nunito.variable} ${interTight.variable} ${instrumentSerif.variable}`} suppressHydrationWarning>
       <head>
         {/* Reprend le thème choisi avec le bouton lune/soleil avant l'affichage */}
         <script

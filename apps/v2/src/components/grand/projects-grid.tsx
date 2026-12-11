@@ -30,7 +30,7 @@ export function ProjectsGrid({ works, lang = "fr" }: { works: Work[]; lang?: Lan
               previewTitle={t.previewOf(work.name)}
             />
           </div>
-          <h3 className="font-wise text-[clamp(24px,2.6vw,36px)] font-extrabold uppercase leading-tight tracking-[-0.02em]">
+          <h3 className="font-serif text-[clamp(34px,3.6vw,52px)] font-normal leading-[1.05] tracking-[-0.01em]">
             {work.name}
           </h3>
           <p className="max-w-[520px] font-avenir text-[17px] leading-relaxed text-ink-muted">{work.description}</p>

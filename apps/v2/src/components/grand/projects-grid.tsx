@@ -7,6 +7,8 @@ export type Work = {
   status: string;
   description: string;
   url: string;
+  /** Visuel du projet (dans public/), affiché à la place du site en direct */
+  image?: string;
 };
 
 /**
@@ -23,6 +25,7 @@ export function ProjectsGrid({ works, lang = "fr" }: { works: Work[]; lang?: Lan
             <ProjectPreview
               name={work.name}
               url={work.url}
+              image={work.image}
               linkLabel={t.viewProject(work.name)}
               previewTitle={t.previewOf(work.name)}
             />

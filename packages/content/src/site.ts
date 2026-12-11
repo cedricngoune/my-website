@@ -263,6 +263,7 @@ export const site = {
       description:
         "Le site d’un restaurant guinéen à Paris : la carte, la formule du midi et la réservation de table en quelques secondes.",
       url: "https://maquis18-mauve.vercel.app/",
+      image: "/projects/maquis-18.webp",
     },
     {
       name: "Pharmacie du Centre",
@@ -271,6 +272,7 @@ export const site = {
       description:
         "Le site vitrine d’une pharmacie de quartier : informations pratiques, services et contact.",
       url: "https://pharmacieducentre.netlify.app/",
+      image: "/projects/pharmacie-du-centre.webp",
     },
     {
       name: "Les Parfums Nesuz",

@@ -115,7 +115,7 @@ export function About({ lang = "fr" }: SectionProps = {}) {
       <div className={`${container} relative flex flex-col gap-14`}>
         <div className="grid items-center gap-12 font-avenir md:grid-cols-[minmax(0,760px)_320px] md:gap-16">
           <div className="flex flex-col gap-8">
-            <h2 className="sd-rise text-[clamp(48px,8vw,120px)] font-medium uppercase leading-[0.92] tracking-[-0.035em]">
+            <h2 className="font-wise sd-rise text-[clamp(48px,8vw,120px)] font-extrabold uppercase leading-[0.92] tracking-[-0.035em]">
               {greeting[0]}
               <br />
               {greeting[1]}
@@ -140,7 +140,7 @@ export function About({ lang = "fr" }: SectionProps = {}) {
         </div>
 
         <div className="sd-rise mt-6 flex flex-wrap items-end justify-between gap-x-12 gap-y-4 font-avenir">
-          <h3 className="text-[clamp(32px,3.6vw,52px)] font-medium uppercase leading-none tracking-[-0.03em]">
+          <h3 className="font-wise text-[clamp(32px,3.6vw,52px)] font-extrabold uppercase leading-none tracking-[-0.03em]">
             {servicesTitle[0]}
             <br />
             {servicesTitle[1]}
@@ -203,7 +203,7 @@ export function Career({ lang = "fr" }: SectionProps = {}) {
     <section id="parcours" className={sectionSpacing}>
       <GhostWord>{t.nav.career}</GhostWord>
       <div className={`${container} relative flex flex-col gap-14`}>
-        <h2 className="sd-rise text-[clamp(44px,6.6vw,96px)] font-medium uppercase leading-[0.95] tracking-[-0.03em]">
+        <h2 className="font-wise sd-rise text-[clamp(44px,6.6vw,96px)] font-extrabold uppercase leading-[0.95] tracking-[-0.03em]">
           {t.careerTitle}
         </h2>
         <div className="sd-rise flex flex-col gap-14">
@@ -261,7 +261,7 @@ export function Contact({ lang = "fr" }: SectionProps = {}) {
     <section id="contact" className={sectionSpacing}>
       <GhostWord>{t.nav.contact}</GhostWord>
       <div className={`${container} relative flex flex-col gap-12`}>
-        <h2 className={`${splitTitle} sd-rise`}>
+        <h2 className={`${splitTitle.replace("font-medium", "font-wise font-extrabold")} sd-rise`}>
           <span>{t.contactTitle[0]}</span>
           <span className="self-end">
             <HandCircle padX={5} padY={16}>

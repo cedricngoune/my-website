@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Nunito_Sans } from "next/font/google";
+import { Geist, Inter_Tight, Nunito_Sans } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { site } from "@portfolio/content";
 import { Snowfall } from "@/src/components/noel/snowfall";
@@ -19,6 +19,14 @@ const nunito = Nunito_Sans({
   subsets: ["latin"],
   weight: ["400", "600", "700", "900"],
   variable: "--font-nunito",
+  display: "swap",
+});
+
+/** Remplaçant libre de Wise Sans (police propriétaire de Wise) : grands titres, filigranes et noms d'entreprises */
+const interTight = Inter_Tight({
+  subsets: ["latin"],
+  weight: ["800"],
+  variable: "--font-inter-tight",
   display: "swap",
 });
 
@@ -45,7 +53,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="fr" data-theme="light" className={`${geist.variable} ${nunito.variable}`} suppressHydrationWarning>
+    <html lang="fr" data-theme="light" className={`${geist.variable} ${nunito.variable} ${interTight.variable}`} suppressHydrationWarning>
       <head>
         {/* Reprend le thème choisi avec le bouton lune/soleil avant l'affichage */}
         <script

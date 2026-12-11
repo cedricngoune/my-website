@@ -121,6 +121,7 @@
 
   --font-sans: var(--font-geist), "Helvetica Neue", Arial, sans-serif;
   --font-avenir: "Avenir Next", "Avenir", var(--font-nunito), "Helvetica Neue", Arial, sans-serif;
+  --font-wise: var(--font-inter-tight), wiseSans, "wiseSans Fallback", system-ui, sans-serif;
 
   --ease-curtain: cubic-bezier(0.76, 0, 0.24, 1);
 }
@@ -483,8 +484,9 @@ html.has-custom-cursor * {
   left: 0;
   top: 50%;
   margin-top: -0.5em;
+  font-family: var(--font-inter-tight), wiseSans, "wiseSans Fallback", system-ui, sans-serif;
   font-size: calc(min(26vw, 380px) - 10px);
-  font-weight: 500;
+  font-weight: 800;
   line-height: 1;
   text-transform: uppercase;
   letter-spacing: -0.05em;

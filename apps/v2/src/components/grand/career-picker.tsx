@@ -33,7 +33,7 @@ export function CareerPicker({ missions }: { missions: CareerMission[] }) {
                 isSelected ? "text-ink" : "text-ink-soft hover:text-ink-muted"
               }`}
             >
-              <span className="min-w-0 text-[clamp(26px,4.4vw,64px)] font-medium uppercase leading-none tracking-[-0.03em]">
+              <span className="min-w-0 font-wise text-[clamp(26px,4.4vw,64px)] font-extrabold uppercase leading-none tracking-[-0.03em]">
                 {item.company}
               </span>
               <span className="shrink-0 text-right text-sm text-ink-muted sm:text-base">
@@ -66,7 +66,7 @@ export function CareerPicker({ missions }: { missions: CareerMission[] }) {
           )}
         </div>
         <div className="flex min-w-0 flex-[2_1_420px] flex-col justify-center gap-4.5">
-          <h3 className="text-[32px] font-medium leading-tight">
+          <h3 className="font-wise text-[32px] font-extrabold leading-tight">
             {mission.company}
           </h3>
           <p className="text-[19px] leading-relaxed text-ink-muted">

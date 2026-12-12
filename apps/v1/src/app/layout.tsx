@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Montserrat, Roboto, Roboto_Mono } from "next/font/google";
 import { site } from "@/src/content/site";
+import { VisitPing } from "@/src/components/visit-ping";
 import "./globals.css";
 
 /**
@@ -76,7 +77,10 @@ export default function RootLayout({
       <head>
         <script dangerouslySetInnerHTML={{ __html: bootScript }} />
       </head>
-      <body className="font-sans antialiased">{children}</body>
+      <body className="font-sans antialiased">
+        {children}
+        <VisitPing />
+      </body>
     </html>
   );
 }

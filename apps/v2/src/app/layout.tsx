@@ -5,6 +5,7 @@ import { site } from "@portfolio/content";
 import { Snowfall } from "@/src/components/noel/snowfall";
 import { PageLoader, loaderInitScript } from "@/src/components/grand/page-loader";
 import { langInitScript } from "@/src/components/grand/lang-init";
+import { VisitPing } from "@/src/components/visit-ping";
 import "./globals.css";
 
 /** Une seule police pour tout le site, en graisse moyenne pour les titres */
@@ -79,6 +80,7 @@ export default function RootLayout({
         {children}
         <Snowfall />
         <Analytics />
+        <VisitPing />
       </body>
     </html>
   );

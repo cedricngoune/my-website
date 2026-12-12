@@ -59,15 +59,18 @@ export function SiteHeader({
       <header className={`site-header fixed inset-x-0 top-0 z-40${scrolled ? " is-scrolled" : ""}`}>
         <div className="flex w-full items-start justify-between gap-6 px-6 py-6">
           <div className="flex min-w-0 flex-col">
-            <a href="#accueil" className="flex items-center gap-3" aria-label={`${firstname} ${lastname}, ${t.backToTop}`}>
-              <CnBadge className="header-badge size-10 shrink-0 md:size-11" />
-              <span className="header-name font-avenir text-[19px] font-black uppercase leading-[0.95] tracking-[-0.01em] md:text-[22px]">
+            <a href="#accueil" className="flex items-center gap-2 md:gap-3" aria-label={`${firstname} ${lastname}, ${t.backToTop}`}>
+              <CnBadge className="header-badge size-8 shrink-0 md:size-11" />
+              <span className="header-name font-avenir text-[15px] font-black uppercase leading-[0.95] tracking-[-0.01em] md:text-[22px]">
                 {firstname} {lastname}
               </span>
             </a>
           </div>
-          <div className="flex shrink-0 items-center gap-4 md:gap-5">
-          <LangSwitch lang={lang} />
+          <div className="flex shrink-0 items-center gap-3 md:gap-5">
+          {/* Sur mobile, le sélecteur de langue passe dans le menu burger */}
+          <div className="hidden md:block">
+            <LangSwitch lang={lang} />
+          </div>
           <ThemeToggle toDarkLabel={t.themeToDark} toLightLabel={t.themeToLight} />
           <button
             type="button"
@@ -77,7 +80,7 @@ export function SiteHeader({
             className="group flex shrink-0 items-center gap-3 py-2 text-[12px] uppercase tracking-[0.12em] md:text-[13px]"
           >
             <span className="hidden sm:inline">{t.menu}</span>
-            <span aria-hidden="true" className="flex w-8 flex-col gap-[7px]">
+            <span aria-hidden="true" className="flex w-7 flex-col gap-[6px] md:w-8 md:gap-[7px]">
               <span className="h-0.5 w-full bg-current transition-transform group-hover:-translate-x-1" />
               <span className="h-0.5 w-full bg-current transition-transform group-hover:translate-x-1" />
             </span>
@@ -92,7 +95,7 @@ export function SiteHeader({
 
       {/* Les tips restent en haut de la page : ils défilent avec elle, sans suivre l'en-tête */}
       <div className="site-header pointer-events-none absolute inset-x-0 top-0 z-40">
-        <div className="w-full px-6 pt-[62px] md:pt-[64px]">
+        <div className="w-full px-6 pt-[58px] md:pt-[64px]">
           <HeaderTips tips={tips} />
         </div>
       </div>
@@ -106,9 +109,9 @@ export function SiteHeader({
         className="burger-menu fixed inset-0 z-50 flex flex-col bg-ink text-sand"
       >
         <div className="flex w-full items-start justify-between gap-6 px-6 py-6">
-          <a href="#accueil" onClick={() => setOpen(false)} className="flex items-center gap-3">
-            <CnBadge className="size-10 md:size-11" />
-            <span className="font-avenir text-[19px] font-black uppercase tracking-[-0.01em] md:text-[22px]">
+          <a href="#accueil" onClick={() => setOpen(false)} className="flex items-center gap-2 md:gap-3">
+            <CnBadge className="size-8 md:size-11" />
+            <span className="font-avenir text-[15px] font-black uppercase tracking-[-0.01em] md:text-[22px]">
               {firstname} {lastname}
             </span>
           </a>
@@ -119,7 +122,7 @@ export function SiteHeader({
             autoFocus
           >
             <span className="hidden sm:inline">{t.close}</span>
-            <span aria-hidden="true" className="relative block size-8">
+            <span aria-hidden="true" className="relative block size-7 md:size-8">
               <span className="absolute left-0 top-1/2 h-0.5 w-full rotate-45 bg-current" />
               <span className="absolute left-0 top-1/2 h-0.5 w-full -rotate-45 bg-current" />
             </span>
@@ -143,6 +146,10 @@ export function SiteHeader({
             ))}
           </ul>
         </nav>
+        {/* Mobile : le sélecteur FR | EN, retiré de l'en-tête, se trouve ici */}
+        <div className="flex px-6 pb-10 md:hidden">
+          <LangSwitch lang={lang} large />
+        </div>
       </div>
     </>
   );

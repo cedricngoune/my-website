@@ -9,8 +9,8 @@ export function ScrollBadge({
   label?: string;
 }) {
   return (
-    <a href={href} aria-label={label} className="relative block size-28 shrink-0 text-ink">
-      <svg aria-hidden="true" viewBox="0 0 112 112" className="badge-spin size-28">
+    <a href={href} aria-label={label} className="relative block size-20 shrink-0 md:size-28 text-ink">
+      <svg aria-hidden="true" viewBox="0 0 112 112" className="badge-spin size-full">
         <defs>
           <path id="scroll-badge-path" d="M56 56m-42 0a42 42 0 1 1 84 0a42 42 0 1 1-84 0" />
         </defs>
@@ -21,7 +21,7 @@ export function ScrollBadge({
       <svg
         aria-hidden="true"
         viewBox="0 0 24 24"
-        className="absolute left-11 top-11 size-6"
+        className="absolute inset-0 m-auto size-5 md:size-6"
         fill="none"
         stroke="currentColor"
         strokeWidth={1.5}

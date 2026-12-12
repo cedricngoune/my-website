@@ -64,7 +64,7 @@ export function Hero({ lang = "fr" }: SectionProps = {}) {
         {site.heroTagline.start}{" "}
         <HandUnderline delay={1.8}>{site.heroTagline.emphasis}</HandUnderline>
       </p>
-      <div className="load-fade flex justify-end [--load-delay:1.6s] md:absolute md:bottom-8 md:right-12">
+      <div className="load-fade relative top-12 flex justify-end [--load-delay:1.6s] md:absolute md:top-auto md:bottom-8 md:right-12">
         <ScrollBadge href="#projets" text={t.scroll} label={t.scrollLabel} />
       </div>
     </section>

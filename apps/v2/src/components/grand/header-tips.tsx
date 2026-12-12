@@ -15,8 +15,8 @@ export function HeaderTips({ tips }: { tips: readonly string[] }) {
   }, [tips.length]);
 
   return (
-    <p className="flex max-w-[min(78vw,420px)] items-baseline gap-2 text-[11px] lowercase tracking-[0.04em] md:text-[12px]">
-      <span className="relative block h-8 min-w-0 flex-1 overflow-hidden ml-14 leading-[1.4] sm:h-[1.4em]">
+    <p className="flex max-w-[min(64vw,420px)] md:max-w-[min(78vw,420px)] items-baseline gap-2 text-[11px] lowercase tracking-[0.04em] md:text-[12px]">
+      <span className="relative block h-8 min-w-0 flex-1 overflow-hidden ml-10 md:ml-14 leading-[1.4] sm:h-[1.4em]">
         <span key={index} className="tip-line block sm:truncate">
           {tips[index]}
         </span>

@@ -16,10 +16,10 @@ export function ChristmasHat({ scrolled = false }: { scrolled?: boolean }) {
       className="pointer-events-none fixed inset-x-0 top-0 z-40"
     >
       <div className="w-full px-6 py-6">
-        <div className={`header-badge relative size-10 md:size-11${scrolled ? " is-scrolled" : ""}`}>
+        <div className={`header-badge relative size-8 md:size-11${scrolled ? " is-scrolled" : ""}`}>
           <svg
             viewBox="0 0 46 38"
-            className="christmas-hat absolute -top-4.25 left-2.25 w-9 md:-top-4.5 md:left-2.5 md:w-9.75"
+            className="christmas-hat absolute -top-[13.6px] left-[7.2px] w-[28.8px] md:-top-4.5 md:left-2.5 md:w-9.75"
           >
             <path
               d="M3 28 C8 13 18 4 31 6 C36 7 39 12 40 18"

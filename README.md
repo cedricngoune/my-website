@@ -1,45 +1,39 @@
 # Cédric Ngouné — portfolio
 
-Site personnel : projets, compétences et entreprises pour lesquelles j'ai travaillé.
-
-Le dépôt est un **monorepo Yarn** qui contient les deux versions du site :
+Site personnel : projets, parcours, services et contact. Next.js 16 + Tailwind 4,
+en français (`/`) et en anglais (`/en`).
 
 ```
-apps/
-  v1/            Site actuel (déployé), Next.js 16 + Tailwind 4
-  v2/            Nouvelle version (style « Lucas »), Next.js 16 + Tailwind 4
-packages/
-  content/       Contenu partagé : textes, missions, stacks (site.ts)
-                 et adresses des deux versions (versions.ts)
+src/
+  app/          Pages (/, /en) et route /api/visit (alerte email)
+  components/   Composants du site
+  content/      Textes et données : site.ts (FR), site-en.ts (EN), labels.ts
+public/         Images, CV, visuels des projets
 ```
 
-Le contenu (missions, coordonnées, stacks…) ne se modifie qu'à un seul endroit :
-`packages/content/src/site.ts`. Les deux versions le lisent.
+Le contenu (missions, coordonnées, stacks…) se modifie dans `src/content/site.ts`
+(et `site-en.ts` pour l'anglais).
 
 ## Développement
 
 ```bash
-yarn install          # à la racine, une seule fois pour tout le monorepo
-
-yarn dev:v1           # http://localhost:3000
-yarn dev:v2           # http://localhost:3001
-
-yarn typecheck        # vérifie les types de tous les paquets
-yarn build:v1         # build de production d'une version
-yarn build:v2
+yarn install
+yarn dev          # http://localhost:3000
+yarn typecheck
+yarn build
 ```
 
-Pour que le switch de version fonctionne en local, copier `.env.example` en
-`.env.local` dans `apps/v1` et `apps/v2` (il pointe déjà vers les ports 3000 et 3001).
+Copier `.env.example` en `.env.local` pour le développement local.
 
-## Switch entre les versions
+## Variables d'environnement
 
-En bas de chaque site, un switch « v1 / v2 » mène vers l'autre version.
-Les adresses viennent de deux variables d'environnement :
+| Variable               | Rôle                                                         |
+| ---------------------- | ------------------------------------------------------------ |
+| `NEXT_PUBLIC_SITE_URL` | Adresse publique (défaut `https://www.cedricngoune.com`)     |
+| `RESEND_API_KEY`       | Alerte email à chaque visite (sans elle, rien n'est envoyé)  |
+| `VISIT_ALERT_TO`       | Destinataire de l'alerte (facultatif, défaut : email du site) |
 
-| Variable             | Valeur par défaut              |
-| -------------------- | ------------------------------ |
-| `NEXT_PUBLIC_V1_URL` | `https://www.cedricngoune.com` |
-| `NEXT_PUBLIC_V2_URL` | `https://v2.cedricngoune.com`  |
+## Déploiement
 
-Les valeurs par défaut sont dans `packages/content/src/versions.ts`.
+Un seul projet Vercel, **Root Directory vide** (racine du dépôt), framework Next.js.
+Chaque push sur `master` déploie le site.

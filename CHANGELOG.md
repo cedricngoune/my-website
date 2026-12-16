@@ -1,3 +1,15 @@
+# Passage en app simple (v2 seule)
+
+| Élément | Ce qui change |
+| --- | --- |
+| `apps/v1/` | **Supprimé** : l'ancienne version du site |
+| `apps/v2/` | Déplacée à la racine du dépôt (`src/`, `public/`, configs) |
+| `packages/content/` | Intégré dans l'app : `src/content/` (imports `@/src/content`) |
+| `versions.ts`, `version-switch.tsx` | **Supprimés** : plus de switch v1 / v2 |
+| `package.json` | Plus de workspaces Yarn : scripts `dev`, `build`, `start`, `typecheck` |
+| `layout.tsx` | `metadataBase` lit `NEXT_PUBLIC_SITE_URL` (défaut `https://www.cedricngoune.com`) |
+| `deco-noel.patch` | **Supprimé** : patch déjà appliqué, resté à la racine |
+
 # Passage en monorepo (v1 + v2)
 
 | Élément | Ce qui change |
